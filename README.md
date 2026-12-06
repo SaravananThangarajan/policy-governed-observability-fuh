@@ -93,8 +93,9 @@ no technical gap, so only policy effects are present.
   observability metadata corrects policy restriction only. Network non-participation
   must be reported separately; it is not a consent problem.
 
-Figures: `outputs/figures/fig_bias_vs_noise.(png|pdf)`,
-`outputs/figures/fig_band_misclassification.(png|pdf)`.
+Figures: `outputs/figures/fig_bias_vs_noise.(png|pdf)` (manuscript Figure 1),
+`outputs/figures/fig_flip_zone.(png|pdf)` (Figure 2),
+`outputs/figures/supplement_figure_S1_parameter_selected.(png|pdf)` (Supplementary Figure S1).
 
 ## The Policy Decision Point
 
@@ -254,15 +255,7 @@ for local count processing and disclosure remain outside this study.
 
 ### Verification status (December 4, 2026)
 
-The previous project version passed 35 tests. Two new threshold regression
-tests are present, bringing the expected total to 37 pytest cases. In the
-current packaging environment test collection stops before execution because
-`fhir.resources==7.1.0` is unavailable; **37/37 has not been demonstrated here**.
-The 33-rate sweep completed earlier and the archived JSON and figure are
-included. A separate, shorter 2,000-replicate check with an independent seed
-confirmed the error direction immediately below each threshold. A complete
-run of `pytest`, the historical Monte Carlo command, and official Java R4
-validator is a required pre-publication verification step.
+All 37 pytest cases pass (37/37), including the two threshold regression tests. Regenerating every output from a clean copy reproduced the reference run, validation, Monte Carlo, threshold-sweep results, walkthrough and all FHIR files byte for byte. See VERIFICATION.md for the environment, commands and checks. The official HL7 Java R4 validator has not been run; that remains a pre-publication step.
 
 The sweep shows that broker-assisted category disagreement can exceed the
 conventional measure immediately below either hypothetical cut point
