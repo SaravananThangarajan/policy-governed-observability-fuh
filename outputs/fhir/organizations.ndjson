@@ -1,0 +1,6 @@
+{"resourceType":"Organization","id":"org-hosp","active":true,"name":"Riverside General Hospital (synthetic)","type":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/organization-type","code":"prov"}]}]}
+{"resourceType":"Organization","id":"org-cmhc","active":true,"name":"Harbor Community Mental Health Center (synthetic)","type":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/organization-type","code":"prov"}]}]}
+{"resourceType":"Organization","id":"org-p2","active":true,"name":"Northside Integrated Recovery Clinic, Part 2 program (synthetic)","type":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/organization-type","code":"prov"}]}]}
+{"resourceType":"Organization","id":"org-priv","active":true,"name":"Lakeview Psychotherapy Group (synthetic, not exchange-connected)","type":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/organization-type","code":"prov"}]}]}
+{"resourceType":"Organization","id":"org-hie","active":true,"name":"Granite Regional HIE (synthetic)","type":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/organization-type","code":"other"}]}]}
+{"resourceType":"Organization","id":"org-meas","active":true,"name":"Summit Health Plan, Value-Based Care Quality Office (synthetic)","type":[{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/organization-type","code":"pay"}]}]}

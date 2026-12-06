@@ -1,0 +1,188 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "policy-adjusted-score",
+  "url": "http://example.org/fhir/pgo/StructureDefinition/policy-adjusted-score",
+  "version": "0.1.0",
+  "name": "PolicyAdjustedScore",
+  "title": "Policy-adjusted score",
+  "status": "draft",
+  "experimental": true,
+  "description": "Bounds on the score at exchange-connected sources had policy not restricted ascertainment, CONDITIONAL on complete enumeration of connected sources, correct cross-holder deduplication and truthful holder counts; plus an optional sensitivity interval under a stated outcome-ratio assumption. Not a bound on all-source performance. Supplements, never replaces, measureScore.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MeasureReport.group"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Policy-adjusted score",
+        "definition": "Bounds on the score at exchange-connected sources had policy not restricted ascertainment, CONDITIONAL on complete enumeration of connected sources, correct cross-holder deduplication and truthful holder counts; plus an optional sensitivity interval under a stated outcome-ratio assumption. Not a bound on all-source performance. Supplements, never replaces, measureScore."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:lower",
+        "path": "Extension.extension",
+        "sliceName": "lower",
+        "short": "Lower bound",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:lower.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "lower"
+      },
+      {
+        "id": "Extension.extension:lower.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:upper",
+        "path": "Extension.extension",
+        "sliceName": "upper",
+        "short": "Upper bound",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:upper.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "upper"
+      },
+      {
+        "id": "Extension.extension:upper.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:assumedEqualOutcomes",
+        "path": "Extension.extension",
+        "sliceName": "assumedEqualOutcomes",
+        "short": "Point value at s = 1",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:assumedEqualOutcomes.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "assumedEqualOutcomes"
+      },
+      {
+        "id": "Extension.extension:assumedEqualOutcomes.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:sensitivityLower",
+        "path": "Extension.extension",
+        "sliceName": "sensitivityLower",
+        "short": "Lower end over assumed s range",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:sensitivityLower.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "sensitivityLower"
+      },
+      {
+        "id": "Extension.extension:sensitivityLower.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:sensitivityUpper",
+        "path": "Extension.extension",
+        "sliceName": "sensitivityUpper",
+        "short": "Upper end over assumed s range",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:sensitivityUpper.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "sensitivityUpper"
+      },
+      {
+        "id": "Extension.extension:sensitivityUpper.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:assumption",
+        "path": "Extension.extension",
+        "sliceName": "assumption",
+        "short": "Statement of the assumption",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:assumption.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "assumption"
+      },
+      {
+        "id": "Extension.extension:assumption.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://example.org/fhir/pgo/StructureDefinition/policy-adjusted-score"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

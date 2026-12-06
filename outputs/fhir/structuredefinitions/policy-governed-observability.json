@@ -1,0 +1,370 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "policy-governed-observability",
+  "url": "http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability",
+  "version": "0.1.0",
+  "name": "PolicyGovernedObservability",
+  "title": "Policy-governed observability",
+  "status": "draft",
+  "experimental": true,
+  "description": "Documents how consent, authorization and data-segmentation policy affected outcome ascertainment for this measure group: the policy set and consent state used, patient-level observability, and aggregate counts of qualifying events withheld by policy (released by an honest broker with small-cell suppression).",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MeasureReport.group"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Policy-governed observability",
+        "definition": "Documents how consent, authorization and data-segmentation policy affected outcome ascertainment for this measure group: the policy set and consent state used, patient-level observability, and aggregate counts of qualifying events withheld by policy (released by an honest broker with small-cell suppression)."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:policySet",
+        "path": "Extension.extension",
+        "sliceName": "policySet",
+        "short": "Versioned rule set J applied (canonical|version)",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:policySet.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "policySet"
+      },
+      {
+        "id": "Extension.extension:policySet.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "uri"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:evaluationMode",
+        "path": "Extension.extension",
+        "sliceName": "evaluationMode",
+        "short": "query-time | encounter-time",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:evaluationMode.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "evaluationMode"
+      },
+      {
+        "id": "Extension.extension:evaluationMode.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:consentStateAsOf",
+        "path": "Extension.extension",
+        "sliceName": "consentStateAsOf",
+        "short": "Instant of the consent snapshot",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:consentStateAsOf.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "consentStateAsOf"
+      },
+      {
+        "id": "Extension.extension:consentStateAsOf.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:patientLevelObservability",
+        "path": "Extension.extension",
+        "sliceName": "patientLevelObservability",
+        "short": "c: share of denominator episodes not under patient-level restriction",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:patientLevelObservability.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "patientLevelObservability"
+      },
+      {
+        "id": "Extension.extension:patientLevelObservability.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "decimal"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:patientLevelRestrictedEpisodes",
+        "path": "Extension.extension",
+        "sliceName": "patientLevelRestrictedEpisodes",
+        "short": "Count of such episodes",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:patientLevelRestrictedEpisodes.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "patientLevelRestrictedEpisodes"
+      },
+      {
+        "id": "Extension.extension:patientLevelRestrictedEpisodes.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:withheldQualifyingEvents",
+        "path": "Extension.extension",
+        "sliceName": "withheldQualifyingEvents",
+        "short": "K: episodes with a qualifying event withheld by record-level policy",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:withheldQualifyingEvents.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "withheldQualifyingEvents"
+      },
+      {
+        "id": "Extension.extension:withheldQualifyingEvents.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:withheldQualifyingSuppressed",
+        "path": "Extension.extension",
+        "sliceName": "withheldQualifyingSuppressed",
+        "short": "True when K or a component was suppressed to prevent deduction",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:withheldQualifyingSuppressed.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "withheldQualifyingSuppressed"
+      },
+      {
+        "id": "Extension.extension:withheldQualifyingSuppressed.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:withheldByBasis",
+        "path": "Extension.extension",
+        "sliceName": "withheldByBasis",
+        "short": "K by decisive PDP rule",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "withheldByBasis"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension",
+        "path": "Extension.extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:basis",
+        "path": "Extension.extension.extension",
+        "sliceName": "basis",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:basis.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "basis"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:basis.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:count",
+        "path": "Extension.extension.extension",
+        "sliceName": "count",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:count.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "count"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:count.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:suppressed",
+        "path": "Extension.extension.extension",
+        "sliceName": "suppressed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:suppressed.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "suppressed"
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.extension:suppressed.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:withheldByBasis.value[x]",
+        "path": "Extension.extension.value[x]",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:includesPatientLevelInWithheld",
+        "path": "Extension.extension",
+        "sliceName": "includesPatientLevelInWithheld",
+        "short": "Whether patient-level restricted episodes were evaluated by holders",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:includesPatientLevelInWithheld.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "includesPatientLevelInWithheld"
+      },
+      {
+        "id": "Extension.extension:includesPatientLevelInWithheld.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:broker",
+        "path": "Extension.extension",
+        "sliceName": "broker",
+        "short": "Honest broker that released the counts",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:broker.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "broker"
+      },
+      {
+        "id": "Extension.extension:broker.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "Reference"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:scopeNote",
+        "path": "Extension.extension",
+        "sliceName": "scopeNote",
+        "short": "Mechanisms not covered (e.g., technical gaps)",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:scopeNote.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "scopeNote"
+      },
+      {
+        "id": "Extension.extension:scopeNote.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,2 @@
+# Independent FHIR R4 JSON structural cross-check. Not the official HL7 Java validator.
+fhirkit-rs==0.1.0

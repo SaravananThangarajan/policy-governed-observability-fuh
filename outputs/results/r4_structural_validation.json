@@ -1,0 +1,19 @@
+{
+  "validator": "fhirkit-rs/0.1.0",
+  "fhir_version": "4.0.1",
+  "scope": "FHIR R4 structural JSON validation, not HL7 Java profile validation",
+  "objects_checked": 10142,
+  "type_counts": {
+    "AuditEvent": 4239,
+    "Encounter": 4162,
+    "Consent": 208,
+    "Organization": 6,
+    "Patient": 1308,
+    "Provenance": 208,
+    "Parameters": 3,
+    "MeasureReport": 6,
+    "StructureDefinition": 2
+  },
+  "issue_count": 0,
+  "issues": []
+}

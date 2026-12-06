@@ -1,0 +1,1212 @@
+{
+  "resourceType": "Parameters",
+  "id": "broker-response-org-p2",
+  "parameter": [
+    {
+      "name": "source",
+      "valueReference": {
+        "reference": "Organization/org-p2"
+      }
+    },
+    {
+      "name": "policy-set",
+      "valueUri": "http://example.org/fhir/pgo/PolicySet/J|2026.1"
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "85519c88c6f98818cf3dcf08"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "597b4d00f176b7036c4aded6"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "72715978629931d4557aba79"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d73a54d0d0cddf72c1456e24"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "9111e74730b1021c0007332a"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "bc268bffa3e882c5e9fab699"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d33c5bad97ad71a9e69fd491"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4fdfc2c04620f9b9f250848e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "fa82ace3d0126d775e2ef230"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "9dd4fac2738c401406cc98e3"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ee55d7d0195e64a9c55c9043"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "f327d8362e7bd1829ba401dc"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ca5fc866da0e068f1611a311"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "52b70133511f605cc11724ff"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "3b433f9d477b36932fe5a6f3"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "c8e0d2a10c51d86ba5bc4a66"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "abaa1378cf065a623d86014e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "a0a0fd59a7023d0d8d53001c"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "429dc9d72596bf6e484ea86e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "36ee0439ed3b515c35e1ecc2"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "6f24e20d26a34bcb53074c10"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "06217fbc415f15aaa8fbf6b5"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "56c2ea515ec0f1583f80dd3c"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ede805fd04a98da9bcbcbddf"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "703a7537525aedf479f6a8ee"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "8af90123e64a73a4efde6f1d"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "70e2c1f2d2db7cc28ec8b0e4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2aff12e5bfa97fdd59e4b326"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ec63ab44c96228e569fce077"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ca17dc9954aec323d1cffa94"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1e3089aca3608976217137cb"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "97aa9bc57382f6ba4e39247e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d6fc59d87387127a785a064d"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "86c211d7115b79d4c2b48cd6"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "6fd1835341bbe629ff4c18c4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "e85a07650a76d313747e373d"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "55b5ea230c97a692ff7e8c2d"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "f73df879dac1cf32e7f2c5d2"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "a0271e22751d92d9dcc39256"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2df5606dc71e71aa24c61570"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "3277d0799a88c74c2fc5fff9"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "68e0178ac8ae31821ea27539"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "fc54874b302ffeac819789aa"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "8b669ecbe935fc01c75e7bec"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "c7ce5c3881d6a4121e0a6fe0"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ef82853ba8036b166b95d654"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "ad4e44902dc16be5fd67f88b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "e65cb8675ac2cbfaf9aa8aca"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "7b3d2cacf1b4ee79245460d1"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1903a35687338fcc4f051794"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "800de7a656f90d0bbb52a6f5"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "39bf05fe2bad84c2b8c9ce78"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "976311bfa8ab606217e0ef01"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4de2dbac449db51e560a5351"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "5273b2f1fcc54092f4e039b8"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "91007ce617fc9c39be485028"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "45c534e63751fff15a6486f4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "83473d44f156b197abea5b22"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "8bb94ac17a699c758ccf26c3"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "096cf5315bbb8c84f9c78b9b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "7bc05e4804f539cf34d8719a"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1f806c35db7afb93dc7794ba"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "77434f173fe261672466b969"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "3f86e35cc53add099d99a414"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "7703e6b83d0843e4d89bf2a1"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "8822c3893a72a2fd62051689"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "05423c3aece4527ba84d8086"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "85d96089763e4690108e84a7"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "330fafde008902b8a9bd7c30"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "41f273b64e4a1862044ac53c"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1172f5dcebf1e8314fee30fc"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "91712cc51421654806a9d956"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "efadf547b24c25494416a779"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "14d32f102bab9e2d0ee03b5b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "40bac52751d4672ae98d00fd"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2fb0f5a03a971482e7b22fe4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "054c84f3237836a78fbb273b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2b2c7b107299a5f7eca7b70f"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "a36fab8ba935dddd59a04073"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "eba63916d886e01f5a9f1bd1"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "14fd7c4dba9b0bfda1a340bf"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "fc44116907a3c094ba840bf9"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "215d6aeaf000dba0527b327b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d4ffa9c7c04a61f0e47ca06e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "5932cd9e696a52ca8b4f07ea"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "f79e458f78113173591315e0"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4300169763d5b0b7b325fab4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "e1eb3d8281d6bfe1487b8387"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "8e2b8f80467778c7b8439bb9"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "91a3d41c23df1b9a014de890"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "badfa1ae333da942c67b9836"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "0f54f70ee809840ccb7a5b11"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J3-part2-no-covering-consent"
+        }
+      ]
+    }
+  ]
+}

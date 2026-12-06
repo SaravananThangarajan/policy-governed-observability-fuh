@@ -1,0 +1,299 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "fuh-ad-30-tier2-encounter-time-plK",
+  "status": "complete",
+  "type": "summary",
+  "measure": "http://example.org/fhir/pgo/Measure/FUH-AD-30-simplified",
+  "date": "2027-02-15T09:00:00+00:00",
+  "reporter": {
+    "reference": "Organization/org-meas"
+  },
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "population": [
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population"
+              }
+            ]
+          },
+          "count": 1413
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator"
+              }
+            ]
+          },
+          "count": 1413
+        },
+        {
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator"
+              }
+            ]
+          },
+          "count": 559
+        }
+      ],
+      "measureScore": {
+        "value": 0.3956
+      },
+      "stratifier": [
+        {
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/fhir/pgo/CodeSystem/ascertainment-status",
+                  "code": "ascertainment-status",
+                  "display": "Outcome ascertainment status"
+                }
+              ]
+            }
+          ],
+          "stratum": [
+            {
+              "value": {
+                "coding": [
+                  {
+                    "system": "http://example.org/fhir/pgo/CodeSystem/ascertainment-status",
+                    "code": "observed-met",
+                    "display": "Numerator event observed by the measure engine"
+                  }
+                ]
+              },
+              "population": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "denominator"
+                      }
+                    ]
+                  },
+                  "count": 559
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "numerator"
+                      }
+                    ]
+                  },
+                  "count": 559
+                }
+              ],
+              "measureScore": {
+                "value": 1.0
+              }
+            },
+            {
+              "value": {
+                "coding": [
+                  {
+                    "system": "http://example.org/fhir/pgo/CodeSystem/ascertainment-status",
+                    "code": "policy-withheld-met",
+                    "display": "Qualifying event reported only to the honest broker; NOT an official observed numerator event"
+                  }
+                ]
+              },
+              "population": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "denominator"
+                      }
+                    ]
+                  },
+                  "count": 144
+                }
+              ]
+            },
+            {
+              "value": {
+                "coding": [
+                  {
+                    "system": "http://example.org/fhir/pgo/CodeSystem/ascertainment-status",
+                    "code": "policy-restricted-unascertained",
+                    "display": "Episode under patient-level restriction; outcome not ascertained"
+                  }
+                ]
+              },
+              "population": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "denominator"
+                      }
+                    ]
+                  },
+                  "count": 0
+                }
+              ]
+            },
+            {
+              "value": {
+                "coding": [
+                  {
+                    "system": "http://example.org/fhir/pgo/CodeSystem/ascertainment-status",
+                    "code": "no-qualifying-evidence",
+                    "display": "No qualifying event observed or withheld at any connected source"
+                  }
+                ]
+              },
+              "population": [
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "denominator"
+                      }
+                    ]
+                  },
+                  "count": 710
+                },
+                {
+                  "code": {
+                    "coding": [
+                      {
+                        "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                        "code": "numerator"
+                      }
+                    ]
+                  },
+                  "count": 0
+                }
+              ],
+              "measureScore": {
+                "value": 0.0
+              }
+            }
+          ]
+        }
+      ],
+      "extension": [
+        {
+          "url": "http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability",
+          "extension": [
+            {
+              "url": "policySet",
+              "valueUri": "http://example.org/fhir/pgo/PolicySet/J|2026.1"
+            },
+            {
+              "url": "evaluationMode",
+              "valueCode": "encounter-time"
+            },
+            {
+              "url": "consentStateAsOf",
+              "valueDateTime": "2027-02-15T09:00:00+00:00"
+            },
+            {
+              "url": "patientLevelObservability",
+              "valueDecimal": 0.9384
+            },
+            {
+              "url": "patientLevelRestrictedEpisodes",
+              "valueInteger": 87
+            },
+            {
+              "url": "withheldQualifyingEvents",
+              "valueInteger": 144
+            },
+            {
+              "url": "withheldByBasis",
+              "extension": [
+                {
+                  "url": "basis",
+                  "valueCode": "J2-hie-opt-out"
+                },
+                {
+                  "url": "count",
+                  "valueInteger": 44
+                }
+              ]
+            },
+            {
+              "url": "withheldByBasis",
+              "extension": [
+                {
+                  "url": "basis",
+                  "valueCode": "J3-part2-no-covering-consent"
+                },
+                {
+                  "url": "count",
+                  "valueInteger": 82
+                }
+              ]
+            },
+            {
+              "url": "withheldByBasis",
+              "extension": [
+                {
+                  "url": "basis",
+                  "valueCode": "J4-hipaa-selfpay-restriction"
+                },
+                {
+                  "url": "count",
+                  "valueInteger": 18
+                }
+              ]
+            },
+            {
+              "url": "includesPatientLevelInWithheld",
+              "valueBoolean": true
+            },
+            {
+              "url": "broker",
+              "valueReference": {
+                "reference": "Organization/org-hie"
+              }
+            },
+            {
+              "url": "scopeNote",
+              "valueString": "Covers policy-governed restriction at exchange-connected sources only. Events at non-participating sources (technical unavailability) are not represented and remain a separate, unquantified gap."
+            }
+          ]
+        },
+        {
+          "url": "http://example.org/fhir/pgo/StructureDefinition/policy-adjusted-score",
+          "extension": [
+            {
+              "url": "lower",
+              "valueDecimal": 0.4975
+            },
+            {
+              "url": "upper",
+              "valueDecimal": 0.4975
+            },
+            {
+              "url": "assumedEqualOutcomes",
+              "valueDecimal": 0.4975
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

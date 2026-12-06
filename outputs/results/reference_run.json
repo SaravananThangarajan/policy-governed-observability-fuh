@@ -1,0 +1,179 @@
+{
+  "truth": {
+    "N": 1413,
+    "p_true": 0.554140127388535,
+    "met": 783,
+    "technical_only_met": 80,
+    "p_reachable": 0.4975230007077141
+  },
+  "config": {
+    "seed": 20261120,
+    "n_episodes": 1413,
+    "p_followup": 0.55,
+    "s_optout": 0.9,
+    "optout_share": 0.08,
+    "optout_after_discharge_share": 0.25,
+    "optout_revoked_n": 5,
+    "loc_probs": {
+      "org-hosp": 0.1,
+      "org-cmhc": 0.55,
+      "org-p2": 0.2,
+      "org-priv": 0.15
+    },
+    "second_visit_prob": 0.15,
+    "part2_tpo_consent_share": 0.5,
+    "selfpay_restriction_share": 0.06,
+    "late_visit_prob": 0.15,
+    "non_mh_visit_prob": 0.25,
+    "readmit_patient_share": 0.08,
+    "period_start": "2026-01-01",
+    "last_discharge": "2026-12-01",
+    "query_time": "2027-02-15T09:00:00+00:00"
+  },
+  "query-time|patient-level-in-K=False": {
+    "estimates": {
+      "N": 1413,
+      "observed_met": 553,
+      "tier0": 0.3913658881811748,
+      "tier1_bounds": [
+        0.3913658881811748,
+        0.46709129511677283
+      ],
+      "K": 98,
+      "tier2_bounds": [
+        0.4607218683651805,
+        0.5364472753007785
+      ],
+      "tier2_s1": 0.49846860643185303,
+      "tier2_s_interval": [
+        0.4871445850118512,
+        0.5097926278518548
+      ],
+      "c_patient": 0.924274593064402
+    },
+    "broker": {
+      "K": 98,
+      "K_released": 98,
+      "K_release_bounds": [
+        98,
+        98
+      ],
+      "by_basis": {
+        "J3-part2-no-covering-consent": 80,
+        "J4-hipaa-selfpay-restriction": 18
+      },
+      "n_patient_level": 107,
+      "n_patient_level_observed_met": 0,
+      "n_patient_level_open": 107,
+      "include_patient_level_in_K": false
+    }
+  },
+  "query-time|patient-level-in-K=True": {
+    "estimates": {
+      "N": 1413,
+      "observed_met": 553,
+      "tier0": 0.3913658881811748,
+      "tier1_bounds": [
+        0.3913658881811748,
+        0.46709129511677283
+      ],
+      "K": 150,
+      "tier2_bounds": [
+        0.4975230007077141,
+        0.4975230007077141
+      ],
+      "tier2_point": 0.4975230007077141,
+      "c_patient": 0.924274593064402
+    },
+    "broker": {
+      "K": 150,
+      "K_released": 150,
+      "K_release_bounds": [
+        150,
+        150
+      ],
+      "by_basis": {
+        "J2-hie-opt-out": 52,
+        "J3-part2-no-covering-consent": 80,
+        "J4-hipaa-selfpay-restriction": 18
+      },
+      "n_patient_level": 107,
+      "n_patient_level_observed_met": 0,
+      "n_patient_level_open": 0,
+      "include_patient_level_in_K": true
+    }
+  },
+  "encounter-time|patient-level-in-K=False": {
+    "estimates": {
+      "N": 1413,
+      "observed_met": 559,
+      "tier0": 0.39561217268223636,
+      "tier1_bounds": [
+        0.39561217268223636,
+        0.45718329794762913
+      ],
+      "K": 100,
+      "tier2_bounds": [
+        0.46638358103326255,
+        0.5279547062986554
+      ],
+      "tier2_s1": 0.49698340874811464,
+      "tier2_s_interval": [
+        0.48780346043365896,
+        0.5061633570625703
+      ],
+      "c_patient": 0.9384288747346072
+    },
+    "broker": {
+      "K": 100,
+      "K_released": 100,
+      "K_release_bounds": [
+        100,
+        100
+      ],
+      "by_basis": {
+        "J3-part2-no-covering-consent": 82,
+        "J4-hipaa-selfpay-restriction": 18
+      },
+      "n_patient_level": 87,
+      "n_patient_level_observed_met": 0,
+      "n_patient_level_open": 87,
+      "include_patient_level_in_K": false
+    }
+  },
+  "encounter-time|patient-level-in-K=True": {
+    "estimates": {
+      "N": 1413,
+      "observed_met": 559,
+      "tier0": 0.39561217268223636,
+      "tier1_bounds": [
+        0.39561217268223636,
+        0.45718329794762913
+      ],
+      "K": 144,
+      "tier2_bounds": [
+        0.4975230007077141,
+        0.4975230007077141
+      ],
+      "tier2_point": 0.4975230007077141,
+      "c_patient": 0.9384288747346072
+    },
+    "broker": {
+      "K": 144,
+      "K_released": 144,
+      "K_release_bounds": [
+        144,
+        144
+      ],
+      "by_basis": {
+        "J2-hie-opt-out": 44,
+        "J3-part2-no-covering-consent": 82,
+        "J4-hipaa-selfpay-restriction": 18
+      },
+      "n_patient_level": 87,
+      "n_patient_level_observed_met": 0,
+      "n_patient_level_open": 0,
+      "include_patient_level_in_K": true
+    }
+  }
+}

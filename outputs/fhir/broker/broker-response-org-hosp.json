@@ -1,0 +1,94 @@
+{
+  "resourceType": "Parameters",
+  "id": "broker-response-org-hosp",
+  "parameter": [
+    {
+      "name": "source",
+      "valueReference": {
+        "reference": "Organization/org-hosp"
+      }
+    },
+    {
+      "name": "policy-set",
+      "valueUri": "http://example.org/fhir/pgo/PolicySet/J|2026.1"
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "77f333089c502031c8e47275"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "93bb0416d108424c1e0684db"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "22f41f65ae3971a0e552f34c"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "89a857aea4a2c6f5b08629a4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "fc44116907a3c094ba840bf9"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "a2fb0c9e5cf4388e55ddf5d2"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    }
+  ]
+}

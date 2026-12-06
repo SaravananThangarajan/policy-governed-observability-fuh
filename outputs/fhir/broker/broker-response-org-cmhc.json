@@ -1,0 +1,796 @@
+{
+  "resourceType": "Parameters",
+  "id": "broker-response-org-cmhc",
+  "parameter": [
+    {
+      "name": "source",
+      "valueReference": {
+        "reference": "Organization/org-cmhc"
+      }
+    },
+    {
+      "name": "policy-set",
+      "valueUri": "http://example.org/fhir/pgo/PolicySet/J|2026.1"
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "b9b2c041b5dfc397b927636d"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "58d222f08fe5af070852352e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "72715978629931d4557aba79"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d9f93ca92bf6df717d196b91"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4db1233ac761cb6cca953867"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "fa82ace3d0126d775e2ef230"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d8d8a71d68566ddd54f39a7e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d1a6139bd7736c39a0a52148"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "b13eea5f62e748c57a16972b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2c3791872d3f516952beceea"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "93bb0416d108424c1e0684db"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "7f96fa6ff9f5a0e9efe0b64c"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "5bb2b6b1bf3123f805a7c84a"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "6f24e20d26a34bcb53074c10"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d9a78714c620dca13a18e844"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "c75b015e515908d74a3234d1"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "99a0d5b7721b1df1a7e9dcc3"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "6caff29cb5aa37b56b0049ea"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "e2ba4c94eaf8d55a1f54bcb5"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2cb78f3c4c5057c2df732e30"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "e0aa07460d4fba73f2672fcd"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "04325ab7981517fb615a1f96"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "0e1b8429f4092baf8917d4a1"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "3277d0799a88c74c2fc5fff9"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "5d10017df3524c7fb986dc99"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "21b45e6bca15c07a66b3866b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1dd5bf4abbc7ebd39a8654a0"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "88236de1a24acedecf70894d"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2c346737a084cd9bb673f3b5"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "57e771710d8ee26830e1297f"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "66627d13b4654d33400b43d9"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "f6b96d7df4a234140104a2ca"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "5e53973601fb701bda5042fa"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "721f5f8a8216717b59944416"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1d9ed6fce4755bf52ddd58ce"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4dd7197c3485a7cbdf3e9703"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4cdc1657029559779e46509a"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "98967f957c4ca3d6f14ba896"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "9f4dd9809dd47356075ce715"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1ae1e8efa86d7bb4ff570a0a"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4743e81feecd3eb4d8011f4b"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "63e379f4bdf71b7ed526028e"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "2f11da62f5efbd0a933f1523"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "24fd296dbd79c42a15e0a1d2"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "88b3b8e44ff39f01b53633ad"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "93c7cdccb8d9468847f1d406"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "1bd3335941ae24b773be5a91"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "d39271ac9df29fd626b611fd"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "8b819675e40edc3782e7c0e4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "83c29fca1cfd363311da3e60"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "397c1a75034ca2cc4f948b98"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "44f6b71573c1ae1212e8c5e0"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "384ad33ffc176fe5a3541dac"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "f3a691cf2d8176d884ebc570"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "5974ab8d487f9590af832c63"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "4300169763d5b0b7b325fab4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "91a3d41c23df1b9a014de890"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J4-hipaa-selfpay-restriction"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "cde6628e494e933ddc9a9cf4"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "82652cb8b17f587736f150fc"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    },
+    {
+      "name": "withheld-qualifying-episode",
+      "part": [
+        {
+          "name": "token",
+          "valueString": "7d3085ca723a65dbe3a6e18c"
+        },
+        {
+          "name": "basis",
+          "valueCode": "J2-hie-opt-out"
+        }
+      ]
+    }
+  ]
+}

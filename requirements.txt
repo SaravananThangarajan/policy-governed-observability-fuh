@@ -1,0 +1,5 @@
+# Versions used for the verified synthetic reference run on 22 Nov 2026.
+numpy==2.3.5
+matplotlib==3.10.8
+fhir.resources==7.1.0
+pytest==9.2.0

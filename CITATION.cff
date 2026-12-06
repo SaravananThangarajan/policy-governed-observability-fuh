@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it using these metadata."
+title: "Policy-governed observability for FUH: executable FHIR R4 reference design and synthetic evaluation"
+type: software
+authors:
+  - family-names: Thangarajan
+    given-names: Saravanan
+    affiliation: "Lakshmi Mittal and Family South Asia Institute, Harvard University"
+version: 1.0.0
+date-released: 2026-12-04
+license: MIT
+keywords:
+  - FHIR
+  - consent
+  - quality measurement
+  - behavioral health
+  - health information exchange
+  - partial identification
+abstract: >-
+  Synthetic FHIR R4 reference implementation and Monte Carlo evaluation showing
+  how source-side consent and data-segmentation policy can hide qualifying
+  follow-up events from a fixed-denominator behavioral health quality measure,
+  and how broker-released aggregate counts recover them within connected sources.
+  All data are synthetic.
