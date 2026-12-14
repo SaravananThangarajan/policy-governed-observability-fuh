@@ -1,0 +1,36 @@
+Dec 14, 2026 7:48:35 PM org.jline.utils.Log log
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+FHIR Validation tool Version 7.0.10 (Git# a483447cc40f). Built 2026-12-09T05:29:31.693Z (5 days old)
+  Java:   25.0.5.1 from /Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home on aarch64 (64bit). 6144MB available
+  Paths:  Current = /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3), Package Cache = /REDACTED_HOME/.fhir/packages
+  Params: outputs/fhir/structuredefinitions -version 4.0.1 -ig outputs/fhir/structuredefinitions -tx https://tx.fhir.org -output v110_outputs/hl7/validation_structuredefinitions.json -output-style json
+  Locale: United States/US
+  Jurisdiction: United States of America
+Loading
+  Loading FHIR v4.0.1 from hl7.fhir.r4.core#4.0.1
+  Load hl7.terminology.r4#6.2.0 - 4288 resources (00:03.009)
+  Load hl7.fhir.uv.extensions.r4#5.2.0 - 759 resources (00:00.553)
+  Loaded FHIR - 8265 resources (00:00.000)
+  Terminology Cache at /REDACTED_TEMP/default-tx-cache/r4
+  Terminology server https://tx.fhir.org - Version Connected to Terminology Server at https://tx.fhir.org (00:01.679)
+  Load hl7.terminology#7.5.0 - 4190 resources (00:01.348)
+  Load hl7.terminology.r5#7.5.0 - 4190 resources (00:00.376)
+  Load hl7.fhir.uv.extensions#5.4.1 - 885 resources (00:00.299)
+  Load outputs/fhir/structuredefinitions - 3 resources (00:00.006)
+  Package Summary: [hl7.fhir.r4.core#4.0.1, hl7.fhir.xver-extensions#0.1.0, hl7.terminology.r4#6.2.0, hl7.fhir.uv.extensions.r4#5.2.0, hl7.terminology#7.5.0, hl7.terminology.r5#7.5.0, hl7.fhir.uv.extensions#5.4.1]
+  Get set... 
+  ...go! (00:00.528)
+Cached new session. Cache size = 1
+Sources to validate: outputs/fhir/structuredefinitions
+Validating
+  Validate outputs/fhir/structuredefinitions/policy-governed-observability.json
+Unable to generate snapshot @3 for http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability: Profile PolicyGovernedObservability (http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability), element StructureDefinition.differential.element[24]. Error generating snapshot: No match found for Extension.extension:withheldByBasis.url in the generated snapshot: check that the path and definitions are legal in the differential (including order)
+ 00:00.199
+  Validate outputs/fhir/structuredefinitions/policy-adjusted-score.json
+ 00:00.034
+  Validate outputs/fhir/structuredefinitions/measure-integrity.json
+Unable to generate snapshot @3 for http://example.org/fhir/pgo/StructureDefinition/measure-integrity: Profile MeasureIntegrity (http://example.org/fhir/pgo/StructureDefinition/measure-integrity), element StructureDefinition.differential.element[3]. Error generating snapshot: No match found for Extension.extension:flag.url in the generated snapshot: check that the path and definitions are legal in the differential (including order)
+ 00:00.067
+Done. Times: Loading: 00:07.838, validation: 00:00.301 (#3). Memory = 416Mb
+
+Done. Times: Loading: 00:07.838, validation: 00:00.301 (#3). Max Memory = 6Gb

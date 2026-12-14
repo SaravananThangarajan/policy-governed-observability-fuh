@@ -30,7 +30,8 @@ def read_resources(fhir_dir: Path):
             # consent versions: keep the latest per id (server assigns history)
             seen[(r["resourceType"], r["id"])] = r
     for p in sorted((fhir_dir / "measurereports").glob("*.json")) + \
-            sorted((fhir_dir / "structuredefinitions").glob("*.json")):
+            sorted((fhir_dir / "structuredefinitions").glob("*.json")) + \
+            sorted((fhir_dir / "conformance").glob("*.json")):
         r = json.loads(p.read_text())
         seen[(r["resourceType"], r["id"])] = r
     out = []

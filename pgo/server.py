@@ -66,6 +66,19 @@ class HolderServer:
         self.audit.append(self._audit_event(R, date_ge, date_le, decisions))
         return bundle
 
+    def _consent_state_entity(self, pid):
+        held = self.hie.get(pid) or []
+        ctype = C.coding("http://hl7.org/fhir/resource-types", "Consent")
+        if held:
+            latest = held[-1]
+            return {"what": {"reference": f"Consent/{latest['id']}/_history/{latest['meta']['versionId']}"},
+                    "type": ctype,
+                    "detail": [{"type": "consent-state", "valueString": "latest-held"}]}
+        return {"what": {"identifier": {"system": f"{C.BASE}/hie-consent-registry",
+                                        "value": f"Patient/{pid}"}},
+                "type": ctype,
+                "detail": [{"type": "consent-state", "valueString": "none-held"}]}
+
     def _audit_event(self, R, date_ge, date_le, decisions):
         n = next(_audit_seq)
         entities = [{
@@ -94,12 +107,16 @@ class HolderServer:
         for ref in sorted(consent_refs):
             entities.append({"what": {"reference": ref},
                              "type": C.coding("http://hl7.org/fhir/resource-types", "Consent")})
+        # v1.1.0: affirmative consent-state evidence for EVERY query, including when
+        # the holder holds no HIE consent for the patient. The broker compares this
+        # with the registry; a missing reference is never read as "consent applied".
+        entities.append(self._consent_state_entity(R.subject))
         any_deny = any(not d.permit for _, d in decisions)
         return {
             "resourceType": "AuditEvent",
             "id": f"audit-{self.org}-{n:06d}",
             "type": C.coding(C.DICOM_DCM, "110112", "Query"),
-            "subtype": [C.coding(C.RESTFUL_INTERACTION, "search-type", "search type")],
+            "subtype": [C.coding(C.RESTFUL_INTERACTION, "search-type", "search-type")],
             "action": "E",
             "recorded": R.time,
             # 0 = success. A partially withheld result is still a successful query;

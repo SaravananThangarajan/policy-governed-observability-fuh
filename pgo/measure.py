@@ -65,11 +65,25 @@ class Run:
     broker_internal: dict = field(default_factory=dict)
 
 
-def build_servers(world: World, mode="query-time", deny_mode="silent"):
+def build_servers(world: World, mode="query-time", deny_mode="silent",
+                  stale_consent_holders=None, holder_consent_views=None):
+    """`stale_consent_holders` (v1.1.0 failure injection, default None = v1.0.0
+    behaviour): {holder: set(patient ids)} whose LATEST HIE consent version that
+    holder has not received, e.g. a revocation that did not propagate."""
     trusted = {o: v["type"] for o, v in ORGS.items()}
     J = PolicySetJ(trusted, evaluation_mode=mode,
                    trusted_actors={"org-meas": {MEASURER_ACTOR}})
-    return {h: HolderServer(h, world.stores[h], world.hie_consents, world.p2_consents, J,
+    stale = stale_consent_holders or {}
+
+    def view(h):
+        if holder_consent_views and h in holder_consent_views:
+            return holder_consent_views[h]       # failure injection: arbitrary holder view
+        pids = stale.get(h)
+        if not pids:
+            return world.hie_consents
+        return {pid: (vs[:-1] if pid in pids and len(vs) > 1 else vs)
+                for pid, vs in world.hie_consents.items()}
+    return {h: HolderServer(h, world.stores[h], view(h), world.p2_consents, J,
                             deny_mode=deny_mode) for h in CONNECTED_HOLDERS}, J
 
 
@@ -136,17 +150,107 @@ def _privacy_release_counts(by_basis):
     return k_released, (minimum, maximum)
 
 
+def _query_key(holder, pid, lo, hi):
+    return (holder, pid, lo.isoformat(), hi.isoformat())
+
+
+def _consent_state_check(world: World, run: Run, eps):
+    """Safeguard (v1.1.0), reconciled PER QUERY, not per patient.
+
+    Expected-query ledger: for every denominator episode the measurer sent one search
+    to every connected holder, identified by (holder, patient, window start, window
+    end) at the measurement time. Each holder AuditEvent records that query (query
+    entity), the evaluation time (recorded) and affirmative consent-state evidence:
+    the latest HIE consent version the holder held for the patient, or "none-held".
+
+    Scope: HIE patient-level opt-out consent only (not Part 2 consents or self-pay
+    restrictions), and version IDENTITY only, not the policy content or whether the
+    holder executed it correctly.
+
+    Categories, per episode (an episode is affected if ANY holder's query for it is):
+      stale          holder held an older version than the registry (restrictive risk)
+      missing        registry has a consent, holder held none (permissive: possible
+                     unauthorized disclosure, detected only AFTER it occurred)
+      contradictory  holder held a version the registry lacks, or the ledger shows
+                     conflicting evidence / evaluation time for the same query
+      no-evidence    no AuditEvent with consent-state evidence for an expected query
+    Returns {category: set(episode ids)} over ALL episodes (detection), irrespective of
+    whether the outcome was observed. Whether to widen is decided separately."""
+    reg = {pid: (vs[-1]["id"], int(vs[-1]["meta"]["versionId"]))
+           for pid, vs in world.hie_consents.items() if vs}
+    ledger = {}
+    for h, srv in run.servers.items():
+        for ev in srv.audit:
+            ents = ev.get("entity", [])
+            desc = next((e.get("description") for e in ents if e.get("description")), "")
+            try:
+                params = dict(kv.split("=", 1) for kv in desc.split("?", 1)[1].split("&")
+                              if not kv.startswith("date="))
+                dates = [kv[5:] for kv in desc.split("?", 1)[1].split("&") if kv.startswith("date=")]
+                lo = next(d[2:] for d in dates if d.startswith("ge"))
+                hi = next(d[2:] for d in dates if d.startswith("le"))
+                key = (h, params["patient"], lo, hi)
+            except (IndexError, KeyError, StopIteration, ValueError):
+                continue
+            state = None
+            for ent in ents:
+                det = [d.get("valueString") for d in ent.get("detail", [])
+                       if d.get("type") == "consent-state"]
+                if det:
+                    if det[0] == "none-held":
+                        state = ("none",)
+                    else:
+                        ref = ent["what"]["reference"].split("/")
+                        state = (ref[1], int(ref[3]))
+            if state is None:
+                continue                                    # audit without evidence = no evidence
+            ledger.setdefault(key, set()).add((state, ev.get("recorded")))
+    out = {"stale": set(), "missing": set(), "contradictory": set(), "no-evidence": set()}
+    for e in eps:
+        lo = e["discharge"] + timedelta(days=C.FOLLOW_UP_WINDOW_DAYS[0])
+        hi = e["discharge"] + timedelta(days=C.FOLLOW_UP_WINDOW_DAYS[1])
+        pid = e["patient"]
+        for h in run.servers:
+            got = ledger.get(_query_key(h, pid, lo, hi))
+            if not got:
+                out["no-evidence"].add(e["episode"])
+                continue
+            if len(got) > 1 or any(t != world.cfg.query_time for _, t in got):
+                out["contradictory"].add(e["episode"])
+                continue
+            ((state, _),) = got
+            if state == ("none",):
+                if pid in reg:
+                    out["missing"].add(e["episode"])
+            elif pid not in reg or state[0] != reg[pid][0] or state[1] > reg[pid][1]:
+                out["contradictory"].add(e["episode"])
+            elif state[1] < reg[pid][1]:
+                out["stale"].add(e["episode"])
+    return out
+
+
+def _release(n):
+    """Small-cell protection for integrity counts: (released value, conservative units)."""
+    if 0 < n < SMALL_CELL:
+        return None, SMALL_CELL - 1
+    return n, n
+
+
 def honest_broker(world: World, run: Run, include_patient_level_in_K=False,
-                  key=b"broker-holder-shared-secret-demo"):
+                  key=b"broker-holder-shared-secret-demo", holder_keys=None,
+                  key_check=True, version_check=True):
     """HIE as honest broker. Measurer sends the full episode list with its observed
     flags; each connected holder evaluates the numerator locally for open episodes
     and returns HMAC tokens (no identities) with the PDP basis that withheld them.
     Broker unions tokens, applies small-cell suppression, returns counts only."""
     eps = denominator(world)
     any_srv = next(iter(run.servers.values()))
+    # Patient-level restriction is read from the HIE registry's own consent view,
+    # not from any holder (a holder may hold stale consent).
+    registry = HolderServer("org-hie", [], world.hie_consents, world.p2_consents, any_srv.J)
     open_eps = [e for e in eps if not run.observed_met[e["episode"]]]
     pl = {e["episode"] for e in eps
-          if _patient_level_restricted(any_srv, e["patient"], e["discharge"],
+          if _patient_level_restricted(registry, e["patient"], e["discharge"],
                                        world.cfg.query_time)}
 
     tokens = {}            # token -> set of bases
@@ -164,7 +268,8 @@ def honest_broker(world: World, run: Run, include_patient_level_in_K=False,
                         raise ValueError("Permitted qualifying visit on an open episode: broker view inconsistent")
                     bases.add(d.rule)
             if bases:
-                tok = hmac.new(key, e["episode"].encode(), hashlib.sha256).hexdigest()[:24]
+                hkey = (holder_keys or {}).get(h, key)
+                tok = hmac.new(hkey, e["episode"].encode(), hashlib.sha256).hexdigest()[:24]
                 out.append((tok, sorted(bases)))
                 tokens.setdefault(tok, set()).update(bases)
         holder_params.append(_holder_parameters(h, out))
@@ -176,6 +281,12 @@ def honest_broker(world: World, run: Run, include_patient_level_in_K=False,
     by_basis = {b: 0 for b in priority}
     K = 0
     K_pl = 0
+    # Safeguard (v1.1.0): tokens not on the broker's own open-episode list (e.g. a
+    # holder on a stale key) cannot be linked; they are never counted in K. With
+    # key_check they are reported and widen the upper bound; without it they are
+    # silently dropped (ablation).
+    unknown = {t: b for t, b in tokens.items() if t not in tok_of}
+    tokens = {t: b for t, b in tokens.items() if t in tok_of}
     for tok, bases in tokens.items():
         basis = _reporting_basis(bases)
         if basis is None:
@@ -212,6 +323,44 @@ def honest_broker(world: World, run: Run, include_patient_level_in_K=False,
         "n_patient_level_open": n_pl_open,
         "include_patient_level_in_K": include_patient_level_in_K,
     }
+    # Integrity flags are added only when raised, so a clean run's broker response is
+    # unchanged. Rule: RESTRICTIVE or UNKNOWN integrity states (unknown tokens, stale,
+    # contradictory or absent consent evidence) may hide qualifying events, so their
+    # open, unresolved episodes widen the upper bound. A PERMISSIVE state (consent
+    # missing at the holder) cannot hide events (it over-discloses), so it is flagged
+    # without widening. Any flag withholds the point estimate. Released flag counts
+    # use small-cell suppression; suppressed counts widen by the maximum of their range.
+    n_unknown = len(unknown) if key_check else 0
+    state = _consent_state_check(world, run, eps) if version_check else {}
+    credited = set(run.broker_internal["episodes_in_K"])
+    open_ids = {e["episode"] for e in open_eps}
+    # Detection and statistical adjustment are separate. Every detected finding is
+    # recorded (and withholds the point estimate), whether or not the episode's outcome
+    # was observed. Widening applies only to open episodes that are not already
+    # unresolved (patient-level) or credited, and only for restrictive/unknown states.
+    integrity, units = {}, 0
+    if n_unknown:
+        v, u = _release(n_unknown)
+        integrity["unknown_tokens"] = v                # allowance: cannot be mapped to episodes
+        units += u
+    widen_eps = set()
+    for cat in ("stale", "contradictory", "no-evidence", "missing"):
+        found = state.get(cat, set())
+        if not found:
+            continue
+        integrity[f"consent_{cat.replace('-', '_')}_episodes_detected"] = _release(len(found))[0]
+        if cat == "missing":
+            disclosed = {ep for ep in found if run.observed_met[ep]}
+            integrity["consent_missing_disclosed_episodes"] = _release(len(disclosed))[0]
+        else:
+            widen_eps |= {ep for ep in found if ep in open_ids and ep not in pl and ep not in credited}
+    if widen_eps:
+        v, u = _release(len(widen_eps))
+        integrity["integrity_widened_episodes"] = v    # exact, disjoint from other strata
+        units += u
+    if integrity:
+        resp["integrity"] = integrity
+        resp["integrity_widening_units"] = units
     run.broker_response = resp
     run.holder_responses = holder_params
     return resp
@@ -242,7 +391,17 @@ def estimates(run: Run, s_range=(0.7, 1.3)):
     else:
         k_lo = k_hi = br["K_released"]
     out["K"] = br["K_released"]
-    out["tier2_bounds"] = ((obs + k_lo) / N, (obs + k_hi + n_pl_open) / N)
+    # Conservative widening for integrity flags (v1.1.0), capped at the open episodes.
+    n_open = N - obs
+    extra = br.get("integrity_widening_units", 0)
+    hi_count = min(obs + k_hi + n_pl_open + extra, obs + n_open)
+    out["tier2_bounds"] = ((obs + k_lo) / N, hi_count / N)
+    if br.get("integrity"):
+        out["c_patient"] = 1 - n_pl / N
+        out["integrity_flags"] = dict(br["integrity"])
+        out["integrity_widening_units"] = extra
+        out["tier2_point_withheld"] = "integrity flag raised: identification assumptions violated"
+        return out
     if br["include_patient_level_in_K"]:
         out["tier2_point"] = (obs + k_lo) / N if k_lo == k_hi else None
         out["c_patient"] = 1 - n_pl / N

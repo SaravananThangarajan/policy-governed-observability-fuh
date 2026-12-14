@@ -22,8 +22,11 @@ SOFTWARE.
 
 ---
 
-Synthetic data, results and figures in outputs/ are licensed under the
+Author-created synthetic data, results and figures in outputs/ and v110_outputs/
+are licensed under the
 Creative Commons Attribution 4.0 International License (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
-All data are synthetic. No patient or personal health information is included.
+All research patient data are synthetic. No real patient health information is included.
+Third-party terminology, standards and validator/server messages remain subject to
+their respective rights and licenses; no third-party rights are granted here.
 The HMAC key in pgo/measure.py is a public demonstration value, not a secret.

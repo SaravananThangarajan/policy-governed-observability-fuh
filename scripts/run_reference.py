@@ -16,8 +16,10 @@ from pgo import codes as C                                   # noqa: E402
 from pgo import measure as M                                 # noqa: E402
 from pgo.cohort import (CONNECTED_HOLDERS, HOLDERS, build_world,   # noqa: E402
                         organization_resources)
-from pgo.report import measure_report, structure_definitions  # noqa: E402
+from pgo.report import (integrity_structure_definition, measure_report,  # noqa: E402
+                        structure_definitions)
 from pgo.validate import check_references, validate_resource  # noqa: E402
+from pgo.conformance import definitions, reporting_contract_errors  # noqa: E402
 
 
 def dump_ndjson(path, items):
@@ -59,11 +61,21 @@ def main():
                             "broker": {k: v for k, v in run.broker_response.items()
                                        if not k.startswith("_")}}
 
+    # v1.1.0: one integrity-failure demonstration (Part 2 holder on a stale linkage key),
+    # emitted as a MeasureReport so the integrity extension is validated and round-tripped.
+    servers_d, _ = M.build_servers(world, "query-time")
+    run_d = M.run_tier0(world, servers_d)
+    M.honest_broker(world, run_d, holder_keys={"org-p2": b"stale-linkage-key-demo"})
+    est_d = M.estimates(run_d)
+    results["integrity-demo|query-time|org-p2-stale-key"] = {
+        "estimates": est_d,
+        "broker": {k: v for k, v in run_d.broker_response.items() if not k.startswith("_")}}
+
     # ------------------------------------------------------------------ emit
     primary_key = "query-time|patient-level-in-K=False"
     primary = runs[primary_key]
     orgs = organization_resources()
-    sds = list(structure_definitions())
+    sds = list(structure_definitions()) + [integrity_structure_definition()]
     all_res = list(orgs) + list(world.patients.values())
     for h in HOLDERS:
         dump_ndjson(out / "fhir" / "holders" / f"{h}.ndjson",
@@ -93,14 +105,21 @@ def main():
         r2 = measure_report(run, est, world, "tier2", mode)
         r2["id"] = f"fuh-ad-30-tier2-{mode}-{incl_tag}"
         reports.append(r2)
+    rd = measure_report(run_d, est_d, world, "tier2", "query-time")
+    rd["id"] = "fuh-ad-30-tier2-query-time-integrity-demo"
+    reports.append(rd)
     for r in reports:
         dump_json(out / "fhir" / "measurereports" / f"{r['id']}.json", r)
     for sd in sds:
         dump_json(out / "fhir" / "structuredefinitions" / f"{sd['id']}.json", sd)
 
+    artifacts = definitions()
+    for r in artifacts:
+        dump_json(out / "fhir" / "conformance" / f"{r['resourceType']}-{r['id']}.json", r)
+
     # ------------------------------------------------------------- validate
-    errors = []
-    to_check = all_res + hie_versions + audits + reports + sds + primary.holder_responses
+    errors = reporting_contract_errors(reports, artifacts)
+    to_check = all_res + hie_versions + audits + reports + sds + artifacts + primary.holder_responses
     for r in to_check:
         errors += validate_resource(r)
     extra = {f"Consent/{c['id']}" for c in hie_versions}

@@ -1,0 +1,85 @@
+{
+  "source_archive": "PGO_v1.1.0_predeposit_r7.zip",
+  "source_archive_sha256": "bbc0d2a14545a2537b9ad9f004856d0822be1bb5d29d04c5c46299f256e672a9",
+  "scope": "Public copies only; keep original r7 privately. No suppression of validator warnings or changes to results.",
+  "redactions": [
+    {
+      "file": "history/execution/final_terminal_transcript.md",
+      "original_sha256": "025db8b871f421f451469881e623d74452c053305b876df81a93295351f4f52a",
+      "public_sha256": "8f3e5f903616891cd2c44b8198fbaf2622faaf96690580f77fa39971d4d6bb3c",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/baseline/console_instances.log",
+      "original_sha256": "45f59373c6e277e1702c232597c34c85039f66674c52f2398d48239dc8f453d2",
+      "public_sha256": "19f6b5299ca5b2350576899cb9742024911fa44787447662c9e8ee7d05a3cc7e",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/baseline/console_structuredefinitions.log",
+      "original_sha256": "941ab4472a37b02a9c10db69bffb113e6a16fad699a61beaa2b4d927044fe406",
+      "public_sha256": "9243ac12b34df763f7d35db586380631b491a540337d70a7ca09917eb5365550",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/pilot1/console.log",
+      "original_sha256": "b446eae4a63fb12c3233e35a60a575dbf9393739914f447aa2758635dd6d6db3",
+      "public_sha256": "cf35ac9564f12be7ba4c6b2800c1d77a764d38d91d4c73c65a505d45c0cf2b77",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/pilot1/manifest.json",
+      "original_sha256": "f7da24c9943942f81f05a4a3d6a3737879b91434eeae57de47923cdb07e67b90",
+      "public_sha256": "de6ec081b3c8d8e190c20152bfaba3f31747baba2caf84b7781ab5deea96442d",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/pilot1/validation.json",
+      "original_sha256": "44a93843e0ce7623a4af4bc76361e0a70374cc01e58f1d3067392fc287575630",
+      "public_sha256": "7ff41f8038f94a5d317f85e618b21abf512b24c240ed9efde7a9660603a64617",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/pilot2/console.log",
+      "original_sha256": "6b0883aa24b0854334918ff7f49fe3f16bf0d21297c6a480ebe77370195fdb09",
+      "public_sha256": "5e06b0cc3437fa5c7ef17e3116162da83705484c7f44952bfb17f832b270d2a8",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/pilot2/manifest.json",
+      "original_sha256": "e493e44bd0930dd5b392e7141a5cc9cd1d03d9d9c27bddef7fee9dbae98a7210",
+      "public_sha256": "a8dca4eb2346241ceae90508472dbb1a6012e9fd01e439a49ab4794536565276",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/pilot2/validation.json",
+      "original_sha256": "ffa7b5f64c4d6ab1ab2870a1484c5fea981bc63d384a25b94817db4c2f9ab231",
+      "public_sha256": "9310eb514d70888e48f22d7594c0b6b96d8833fe373d170d9c446b270b70e80c",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/stage1/console_instances.log",
+      "original_sha256": "3fd29c9854801a4dcff84d8d8a4a94442ebada01f160723e6e396baf57a8b30e",
+      "public_sha256": "32ba9cf6f57159130a71e085dd0b466450b7d7bd5db57fa95be65ee2246175a7",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "history/hl7/stage1/console_structuredefinitions.log",
+      "original_sha256": "bf1a4f8a3a717d489fad39897682058d942c89210ab4c77f3de8d3de1a58b1b6",
+      "public_sha256": "14c21df1dcfabf765f57cc50a2135ccb4578d4ac6b35ecaa5419dbdd50ad761e",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "v110_outputs/hl7_stage2_final/console_instances.log",
+      "original_sha256": "9171726d430e8707f172969b8a7802362b056499f12a7eec39dbdc350ee3e9a3",
+      "public_sha256": "5574d54cc8a09503e14f06cfca4920c13a342dbc3d309036d1f970b27cad9aa0",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    },
+    {
+      "file": "v110_outputs/hl7_stage2_final/console_structuredefinitions.log",
+      "original_sha256": "7e7296cb961241c681d825aa9ef65c50edfe60e5ea810736f0ca97ae26da76cb",
+      "public_sha256": "e6f489361f4f7a6ccc3a791f54c81b0677989622cf5e447fc82a6677f3c4e15d",
+      "change": "Local home path, temporary directory or shell prompt redacted; no result or validation content changed."
+    }
+  ]
+}

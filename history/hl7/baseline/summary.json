@@ -1,0 +1,253 @@
+{
+  "manifest": {
+    "validator_version": "7.0.10",
+    "validator_sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37",
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "fhir_version": "4.0.1",
+    "tx": "https://tx.fhir.org",
+    "instances_by_type": {
+      "AuditEvent": 4239,
+      "Encounter": 4162,
+      "Consent": 208,
+      "Organization": 6,
+      "Patient": 1308,
+      "Provenance": 208,
+      "Parameters": 3,
+      "MeasureReport": 7
+    },
+    "instances_total": 10141,
+    "profiles_loaded_as_ig": [
+      "measure-integrity.json",
+      "policy-adjusted-score.json",
+      "policy-governed-observability.json"
+    ],
+    "started": "2026-12-14T14:17:43Z"
+  },
+  "runs": {
+    "instances": {
+      "cmd": "java -Xmx6g -jar validator_cli.jar v110_outputs/hl7/instances -version 4.0.1 -ig outputs/fhir/structuredefinitions -tx https://tx.fhir.org -output v110_outputs/hl7/validation_instances.json -output-style json",
+      "exit_code": 0,
+      "seconds": 52.2,
+      "output_exists": true,
+      "parse_ok": true
+    },
+    "structuredefinitions": {
+      "cmd": "java -Xmx6g -jar validator_cli.jar outputs/fhir/structuredefinitions -version 4.0.1 -ig outputs/fhir/structuredefinitions -tx https://tx.fhir.org -output v110_outputs/hl7/validation_structuredefinitions.json -output-style json",
+      "exit_code": 0,
+      "seconds": 9.0,
+      "output_exists": true,
+      "parse_ok": true
+    }
+  },
+  "by_severity": {
+    "error": 18743,
+    "warning": 15228,
+    "information": 561
+  },
+  "by_type_severity": {
+    "AuditEvent": {
+      "error": 12405,
+      "warning": 8735,
+      "information": 230
+    },
+    "Encounter": {
+      "error": 4801,
+      "warning": 4414,
+      "information": 225
+    },
+    "Consent": {
+      "warning": 514,
+      "information": 98,
+      "error": 110
+    },
+    "Provenance": {
+      "warning": 208
+    },
+    "Patient": {
+      "error": 1308,
+      "warning": 1308
+    },
+    "Organization": {
+      "warning": 7
+    },
+    "Parameters": {
+      "error": 3,
+      "information": 3
+    },
+    "MeasureReport": {
+      "error": 112,
+      "warning": 39
+    },
+    "policy": {
+      "warning": 2,
+      "error": 2,
+      "information": 3
+    },
+    "measure": {
+      "warning": 1,
+      "error": 2,
+      "information": 2
+    }
+  },
+  "top_messages": {
+    "error": [
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/PolicySet/J|<id>)",
+        4247
+      ],
+      [
+        "Wrong Display Name 'search type' for http://hl7.org/fhir/restful-interaction#search-type. Valid display is 'search-type' (for the language(s) 'en')",
+        4239
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/hie-consent-registry)",
+        3900
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/episode-id)",
+        2826
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/claims)",
+        1413
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/mrn)",
+        1308
+      ],
+      [
+        "Wrong Display Name 'Office or other outpatient visit, established patient' for http://www.ama-assn.org/go/cpt#<id>. Valid display is one of 8 choices: 'Office or other outpatient visit for the evaluation and management o",
+        535
+      ],
+      [
+        "Wrong Display Name 'opt-out' for http://terminology.hl7.org/CodeSystem/v3-ActCode#OPTOUT. Valid display is 'op-out' (en) (for the language(s) 'en')",
+        110
+      ],
+      [
+        "Slicing cannot be evaluated: Could not match discriminator (url) for slice Extension.extension:withheldByBasis in profile http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability|0.1.0 - the discrimi",
+        57
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/CodeSystem/restriction-basis)",
+        54
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/CodeSystem/ascertainment-status)",
+        25
+      ],
+      [
+        "Sub-extension url 'withheldByBasis' is not defined by the Extension http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability|0.1.0",
+        12
+      ],
+      [
+        "Example URLs are not allowed in this context (http://example.org/fhir/pgo/Measure/FUH-AD-30-simplified)",
+        7
+      ],
+      [
+        "Slicing cannot be evaluated: Could not match discriminator (url) for slice Extension.extension:flag in profile http://example.org/fhir/pgo/StructureDefinition/measure-integrity|0.1.0 - the discriminator [url] does not ha",
+        5
+      ],
+      [
+        "Sub-extension url 'flag' is not defined by the Extension http://example.org/fhir/pgo/StructureDefinition/measure-integrity|0.1.0",
+        1
+      ],
+      [
+        "No match found for Extension.extension:withheldByBasis.url in the generated snapshot: check that the path and definitions are legal in the differential (including order)",
+        1
+      ],
+      [
+        "The profile http://example.org/fhir/pgo/StructureDefinition/policy-governed-observability has 1 element in the differential (id: Extension.extension:withheldByBasis.url) that don't have a matching element in the snapshot",
+        1
+      ],
+      [
+        "No match found for Extension.extension:flag.url in the generated snapshot: check that the path and definitions are legal in the differential (including order)",
+        1
+      ],
+      [
+        "The profile http://example.org/fhir/pgo/StructureDefinition/measure-integrity has 1 element in the differential (id: Extension.extension:flag.url) that don't have a matching element in the snapshot: check that the path a",
+        1
+      ]
+    ],
+    "warning": [
+      [
+        "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+        10141
+      ],
+      [
+        "The Coding provided (http://hl7.org/fhir/restful-interaction#search-type) is not in the value set 'Audit Event Sub-Type' (http://hl7.org/fhir/ValueSet/audit-event-sub-type|4.0.1), and a code SHALL come from this value se",
+        4239
+      ],
+      [
+        "The Coding provided (http://terminology.hl7.org/CodeSystem/v3-ActCode#42CFRPart2) is not in the value set 'SecurityLabels' (http://hl7.org/fhir/ValueSet/security-labels|4.0.1), and a code SHALL come from this value set u",
+        499
+      ],
+      [
+        "None of the codings provided are in the value set 'Consent PolicyRule Codes' (http://hl7.org/fhir/ValueSet/consent-policy|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the ",
+        208
+      ],
+      [
+        "A definition for CodeSystem 'http://example.org/fhir/pgo/CodeSystem/restriction-basis' could not be found, so the code cannot be validated",
+        54
+      ],
+      [
+        "The code provided (http://example.org/fhir/pgo/CodeSystem/restriction-basis#hipaa-selfpay-restriction) is not in the value set 'SecurityLabels' (http://hl7.org/fhir/ValueSet/security-labels|4.0.1), and a code SHALL come ",
+        54
+      ],
+      [
+        "A definition for CodeSystem 'http://example.org/fhir/pgo/CodeSystem/ascertainment-status' could not be found, so the code cannot be validated",
+        25
+      ],
+      [
+        "The Measure 'http://example.org/fhir/pgo/Measure/FUH-AD-30-simplified' could not be resolved, so no validation can be performed against the Measure",
+        7
+      ],
+      [
+        "The concept 'other' is deprecated and its use should be reviewed",
+        1
+      ]
+    ],
+    "information": [
+      [
+        "Reference to retired ValueSet http://terminology.hl7.org/ValueSet/v3-ActUSPrivacyLaw|3.0.0",
+        553
+      ],
+      [
+        "The parameter 'source' has the same name as a parameter for at least one operation in the core specification. In the base specification, the parameter has the types uri or Observation, but this parameter instead has a va",
+        3
+      ],
+      [
+        "The slice definition for Extension.extension has a minimum of 0 but the slices add up to a minimum of 2",
+        2
+      ],
+      [
+        "The slice definition for Extension.extension:withheldByBasis.extension has a minimum of 0 but the slices add up to a minimum of 1",
+        1
+      ],
+      [
+        "The slice definition for Extension.extension has a minimum of 0 but the slices add up to a minimum of 5",
+        1
+      ],
+      [
+        "The slice definition for Extension.extension:flag.extension has a minimum of 0 but the slices add up to a minimum of 1",
+        1
+      ]
+    ]
+  },
+  "files_with_results": 10144,
+  "checks": {
+    "malformed_results": 0,
+    "results_for_unknown_inputs": 0,
+    "runs_nonzero_exit_without_errors": [],
+    "terminology_connection_evidenced": true
+  },
+  "status": "completed_with_errors",
+  "reconciliation": {
+    "expected_instances": 10141,
+    "expected_structuredefinitions": 3,
+    "files_with_results": 10144,
+    "missing_instance_results": 0,
+    "missing_examples": [],
+    "missing_structuredefinition_results": []
+  },
+  "terminology_note": "Terminology server https://tx.fhir.org referenced in validator console output"
+}

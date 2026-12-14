@@ -1,0 +1,22 @@
+server: {'name': 'HAPI FHIR Server', 'version': '8.10.0'} 4.0.1
+  loaded wave: Organization (6)
+  loaded wave: Patient (1308)
+  loaded wave: Encounter+Part2 Consent (4260)
+  loaded wave: HIE Consent version 1 (105)
+  loaded wave: HIE Consent version 2 (5)
+  loaded wave: Provenance (208)
+  loaded wave: AuditEvent (4239)
+  loaded wave: MeasureReport (7)
+  loaded wave: StructureDefinition (3)
+
+VERDICT: ALL CORE CHECKS PASSED
+  1_server_identity: PASS
+  2_persistence: PASS
+  3_content_fidelity: PASS
+  4_consent_history: PASS
+  5_reference_integrity: PASS
+  6_search: PASS
+  7_measurereport: PASS
+  8_recalculation: PASS
+  9_negative_tests: PASS
+report: outputs/results/hapi_roundtrip_20261214T130535Z/fhir_server_roundtrip.json

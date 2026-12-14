@@ -1,0 +1,20 @@
+{
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.3",
+    "matplotlib": "3.11.2",
+    "fhir.resources": "7.1.0",
+    "pytest": "9.1.1",
+    "fhirkit-rs": "0.1.0",
+    "pydantic": "2.13.5"
+  },
+  "pinned_in_requirements_txt": [
+    "# Versions used for the verified synthetic reference run on 22 Nov 2026.",
+    "numpy==2.3.5",
+    "matplotlib==3.10.8",
+    "fhir.resources==7.1.0",
+    "pytest==9.2.0"
+  ],
+  "note": "Versions actually used for the v1.1.0 candidate runs on 14 Dec 2026. They differ from the v1.0.0 pins in requirements.txt; v1.0.0 outputs nevertheless regenerate byte-identically except for the documented v1.1.0 changes."
+}

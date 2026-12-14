@@ -1,0 +1,20 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "restriction-basis",
+  "url": "http://example.org/fhir/pgo/CodeSystem/restriction-basis",
+  "version": "0.1.0",
+  "name": "PGORestrictionBasis",
+  "status": "draft",
+  "experimental": true,
+  "description": "Local illustrative security label; not a legal determination or a standard HL7 label.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 1,
+  "concept": [
+    {
+      "code": "hipaa-selfpay-restriction",
+      "display": "HIPAA 164.522(a)(1)(vi) restriction to health plan",
+      "definition": "Synthetic marker for the modeled restriction on disclosure to a health plan for a fully out-of-pocket paid service. Does not establish legal compliance."
+    }
+  ]
+}

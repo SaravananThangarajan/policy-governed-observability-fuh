@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.DS_Store
+validator_cli.jar
+reproduction/
+outputs/fhir/

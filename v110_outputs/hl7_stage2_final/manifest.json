@@ -1,0 +1,33 @@
+{
+  "validator_version": "7.0.10",
+  "validator_sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37",
+  "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+  "fhir_version": "4.0.1",
+  "tx": "https://tx.fhir.org",
+  "instances_by_type": {
+    "AuditEvent": 4239,
+    "Encounter": 4162,
+    "Consent": 208,
+    "Organization": 6,
+    "Patient": 1308,
+    "Provenance": 208,
+    "Parameters": 3,
+    "CodeSystem": 2,
+    "Measure": 2,
+    "MeasureReport": 7
+  },
+  "synthetic_example_urls": true,
+  "instances_total": 10145,
+  "profiles_loaded_as_ig": [
+    "measure-integrity.json",
+    "policy-adjusted-score.json",
+    "policy-governed-observability.json"
+  ],
+  "conformance_loaded_as_ig": [
+    "CodeSystem-ascertainment-status.json",
+    "CodeSystem-restriction-basis.json",
+    "Measure-FUH-AD-30-simplified-tier0.json",
+    "Measure-FUH-AD-30-simplified-tier2.json"
+  ],
+  "started": "2026-12-14T15:49:53Z"
+}

@@ -1,0 +1,45 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "ascertainment-status",
+  "url": "http://example.org/fhir/pgo/CodeSystem/ascertainment-status",
+  "version": "0.1.0",
+  "name": "PGOAscertainmentStatus",
+  "status": "draft",
+  "experimental": true,
+  "description": "Local synthetic report codes only, not clinical terminology.",
+  "caseSensitive": true,
+  "content": "complete",
+  "count": 6,
+  "concept": [
+    {
+      "code": "ascertainment-status",
+      "display": "Outcome ascertainment status",
+      "definition": "Code identifying the ascertainment stratifier, not a clinical outcome category."
+    },
+    {
+      "code": "observed-met",
+      "display": "Numerator event observed by the measure engine",
+      "definition": "An episode with a qualifying event visible to the measure engine."
+    },
+    {
+      "code": "policy-withheld-met",
+      "display": "Qualifying event reported only to the honest broker; NOT an official observed numerator event",
+      "definition": "An episode with a qualifying event reported only through the broker; not added to the observed numerator."
+    },
+    {
+      "code": "policy-restricted-unascertained",
+      "display": "Episode under patient-level restriction; outcome not ascertained",
+      "definition": "An episode left open under patient-level restriction."
+    },
+    {
+      "code": "no-qualifying-evidence",
+      "display": "No qualifying event observed or withheld at any connected source",
+      "definition": "Residual category within the connected-source scope. Count omitted when integrity or suppression prevents exact allocation; not proof of no follow-up at non-connected sources."
+    },
+    {
+      "code": "integrity-unresolved",
+      "display": "Open episode whose outcome is unresolved because a consent-state integrity check failed (exact; disjoint from the other strata)",
+      "definition": "Exact disjoint subset of open episodes affected by the modeled consent-state integrity check; not an unknown-token allowance."
+    }
+  ]
+}

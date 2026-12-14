@@ -11,5 +11,6 @@ All parameters are illustrative. Truth is known because the data are synthetic.
 | query-time\|patient-level-in-K=True | 39.1% | 39.1% - 46.7% | 150 | 49.8% - 49.8% | 49.8% | n/a |
 | encounter-time\|patient-level-in-K=False | 39.6% | 39.6% - 45.7% | 100 | 46.6% - 52.8% | 49.7% | 48.8% - 50.6% |
 | encounter-time\|patient-level-in-K=True | 39.6% | 39.6% - 45.7% | 144 | 49.8% - 49.8% | 49.8% | n/a |
+| integrity-demo\|query-time\|org-p2-stale-key | 39.1% | 39.1% - 46.7% | 20 | 40.6% - 54.6% | n/a | n/a |
 
-Validation: 10247 structural validation calls, 0 errors, 0 unresolved references.
+Validation: 10249 structural validation calls, 0 errors, 0 unresolved references.

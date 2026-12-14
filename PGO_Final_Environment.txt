@@ -1,0 +1,31 @@
+Python 3.13.16
+pip 26.2.1 from <project-directory>/.venv-roundtrip/lib/python3.13/site-packages/pip (python 3.13)
+arm64
+ProductName:		macOS
+ProductVersion:		26.6.1
+BuildVersion:		25G76
+annotated-types==0.8.0
+contourpy==1.4.0
+cycler==0.12.1
+dnspython==2.9.2
+email-validator==2.4.0
+fhir.resources==7.1.0
+fhirkit-rs==0.1.0
+fonttools==4.69.1
+idna==3.22
+iniconfig==2.3.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.3
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+pydantic==2.13.5
+pydantic_core==2.46.5
+Pygments==2.21.0
+pyparsing==3.3.3
+pytest==9.1.1
+python-dateutil==4.0.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6

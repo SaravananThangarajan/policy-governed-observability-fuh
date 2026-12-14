@@ -1,0 +1,3 @@
+image: hapiproject/hapi:v8.10.0-3
+digest: hapiproject/hapi@sha256:55213612779ab3eeec919226b7bad378f0061ade823393a61d7dd46dd5087a3d
+provenance configuration: auto_version_reference_at_paths=Provenance.target

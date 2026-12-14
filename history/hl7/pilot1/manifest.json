@@ -1,0 +1,51 @@
+{
+  "command": [
+    "java",
+    "-Xmx6g",
+    "-jar",
+    "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/validator_cli.jar",
+    "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets",
+    "-version",
+    "4.0.1",
+    "-ig",
+    "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/ig",
+    "-tx",
+    "https://tx.fhir.org",
+    "-allow-example-urls",
+    "true",
+    "-output",
+    "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/validation.json",
+    "-output-style",
+    "json"
+  ],
+  "validator_sha256": "ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37",
+  "expected_files": [
+    "CodeSystem-ascertainment-status.json",
+    "CodeSystem-restriction-basis.json",
+    "Measure-FUH-AD-30-simplified-tier0.json",
+    "Measure-FUH-AD-30-simplified-tier2.json",
+    "MeasureReport-fuh-ad-30-tier0-encounter-time.json",
+    "MeasureReport-fuh-ad-30-tier0-query-time.json",
+    "MeasureReport-fuh-ad-30-tier2-encounter-time-plK.json",
+    "MeasureReport-fuh-ad-30-tier2-encounter-time-rec.json",
+    "MeasureReport-fuh-ad-30-tier2-query-time-integrity-demo.json",
+    "MeasureReport-fuh-ad-30-tier2-query-time-plK.json",
+    "MeasureReport-fuh-ad-30-tier2-query-time-rec.json",
+    "StructureDefinition-measure-integrity.json",
+    "StructureDefinition-policy-adjusted-score.json",
+    "StructureDefinition-policy-governed-observability.json"
+  ],
+  "scope": "isolated candidate pilot, not full WP1 conformance",
+  "input_hashes": {
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier0-query-time.json": "3c05b56c7db70c4a6e0762a9491d9aaf16d007be6f7aa4cec8a462ffd5ee829f",
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier2-query-time-rec.json": "2ea9682a84cf66978e183455c2b935b309554b474c67a5de115e5aefc83b2a82",
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier2-query-time-plK.json": "f3c060af5775bc66c0a0d6d7db94623c5e158a05bb4d7eeb6175e084dfde87bb",
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier2-encounter-time-rec.json": "eb47b420e9062d9302d43791053cc03764fb9cf77606a67b882b01640bbf61eb",
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier2-encounter-time-plK.json": "f2594a31f7b0fe638db86741c489c89ef6f2b429a53ae5d42e202258d4e837e4",
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier2-query-time-integrity-demo.json": "980c83511001044f688b150a1efc46588cce5340d6e6757ec21a9294d57e30cb",
+    "v110_outputs/wp1_stage1_reference/fhir/measurereports/fuh-ad-30-tier0-encounter-time.json": "4cdbde76abee3f16d6fb288d5376229bdaf75a45650bd89c3c2d9c45391e62ec",
+    "v110_outputs/wp1_stage1_reference/fhir/structuredefinitions/policy-governed-observability.json": "f42b1ececebec07ecdd271e26d26aac791578f07783dd24caa6553fc18b9a99f",
+    "v110_outputs/wp1_stage1_reference/fhir/structuredefinitions/policy-adjusted-score.json": "d14877dc52d3e132b0080124918f63014e49f9121d456826112b1ccc12b28355",
+    "v110_outputs/wp1_stage1_reference/fhir/structuredefinitions/measure-integrity.json": "ae9ee9c09516c05f9eef453286f03f7e8be6ef4cb6def585892d71f3a96d8423"
+  }
+}

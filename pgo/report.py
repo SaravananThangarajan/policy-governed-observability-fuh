@@ -10,6 +10,7 @@ formal denominator-exclusion population.
 from __future__ import annotations
 
 from . import codes as C
+from .conformance import measure_url
 from .pdp import POLICY_VERSION
 
 
@@ -31,7 +32,7 @@ def measure_report(run, est, world, tier: str, mode: str):
         "id": f"fuh-ad-30-{tier}-{mode}",
         "status": "complete",
         "type": "summary",
-        "measure": C.MEASURE_URL,
+        "measure": measure_url(tier),
         "date": world.cfg.query_time,
         "reporter": {"reference": "Organization/org-meas"},
         "period": {"start": world.cfg.period_start.isoformat(), "end": "2026-12-31"},
@@ -48,8 +49,22 @@ def measure_report(run, est, world, tier: str, mode: str):
     K = br["K_released"]
     n_pl = br["n_patient_level"]
     n_pl_open = br["n_patient_level_open"]
-    rest = None if K is None else N - obs - K - n_pl_open
-
+    integrity = br.get("integrity") or {}
+    units = br.get("integrity_widening_units", 0)
+    if integrity:
+        # The report is produced, but its adjusted figures are affected by a detected
+        # integrity failure: status "error" (FHIR R4 MeasureReport.status).
+        mr["status"] = "error"
+    # Strata are mutually exclusive EXACT counts or unknown (count omitted). The
+    # integrity-unresolved stratum holds only the exact, disjoint set of open episodes
+    # widened for consent-state findings. Unknown-token allowances cannot be mapped to
+    # episodes, so they are never a stratum count; when present, the negative stratum
+    # is unknown because some of its episodes may have hidden events.
+    widened = integrity.get("integrity_widened_episodes", 0) if integrity else 0
+    exact = (K is not None and widened is not None and "unknown_tokens" not in integrity)
+    rest = (N - obs - K - n_pl_open - (widened or 0)) if exact else None
+    if rest is not None and rest < 0:
+        raise ValueError("stratum accounting inconsistent: negative no-qualifying-evidence count")
     def stratum(code, display, den, num):
         pops = [_pop("denominator", den)]
         if num is not None:
@@ -74,6 +89,16 @@ def measure_report(run, est, world, tier: str, mode: str):
                     rest, 0 if rest is not None else None),
         ],
     }]
+    if integrity and ("integrity_widened_episodes" in integrity):
+        # Integrity-related unknowns are never classified as established negatives.
+        mr["group"][0]["stratifier"][0]["stratum"].insert(3, stratum(
+            "integrity-unresolved",
+            "Open episode whose outcome is unresolved because a consent-state integrity "
+            "check failed (exact; disjoint from the other strata)",
+            widened, None))
+    if rest is not None:
+        total = obs + (K or 0) + n_pl_open + (widened or 0) + rest
+        assert total == N, "strata must reconcile with the denominator"
 
     obs_ext = [
         {"url": "policySet", "valueUri": f"{C.POLICY_SET_URI}|{POLICY_VERSION}"},
@@ -117,7 +142,43 @@ def measure_report(run, est, world, tier: str, mode: str):
         {"url": C.EXT_OBSERVABILITY, "extension": obs_ext},
         {"url": C.EXT_ADJUSTED, "extension": adj},
     ]
+    if integrity:
+        widening = {"unknown_tokens", "integrity_widened_episodes"}
+        ie = []
+        for flag, v in integrity.items():
+            part = [{"url": "type", "valueCode": flag.replace("_", "-")},
+                    {"url": "action", "valueCode": "widened" if flag in widening else "flag-only"}]
+            part.append({"url": "count", "valueInteger": v} if v is not None else
+                        {"url": "suppressed", "valueBoolean": True})
+            ie.append({"url": "flag", "extension": part})
+        ie += [{"url": "wideningUnits", "valueInteger": units},
+               {"url": "allowanceNote", "valueString": (
+                   "wideningUnits is a conservative upper allowance added to the upper bound "
+                   "(unknown tokens cannot be mapped to episodes; suppressed counts widen by "
+                   "the maximum of their range). It is not a population count.")},
+               {"url": "pointEstimateWithheld", "valueBoolean": True},
+               {"url": "note", "valueString": (
+                   "Detected after the measurement queries. Detection cannot reverse a "
+                   "disclosure that already occurred (flag-only items); it prevents the "
+                   "affected outcomes being reported as established negatives. Consent "
+                   "checks cover HIE opt-out version identity only.")}]
+        mr["group"][0]["extension"].append({"url": C.EXT_INTEGRITY, "extension": ie})
     return mr
+
+
+def integrity_structure_definition():
+    """v1.1.0 third extension: structured integrity flags for a MeasureReport group."""
+    return _sd(C.EXT_INTEGRITY, "measure-integrity", "MeasureIntegrity", "Measure integrity flags",
+               "Integrity failures detected while ascertaining outcomes (unlinkable broker "
+               "tokens; stale, contradictory, absent or missing consent-state evidence at a "
+               "holder), the action taken (widened bounds or flag only), small-cell-protected "
+               "counts, and whether the point estimate was withheld.",
+               [("flag", [], "One detected integrity failure category", 0, "*",
+                 [("type", "code"), ("action", "code"), ("count", "integer"), ("suppressed", "boolean")]),
+                ("wideningUnits", ["integer"], "Unresolved units added to the upper bound", 1),
+                ("allowanceNote", ["string"], "States that wideningUnits is an allowance, not a count"),
+                ("pointEstimateWithheld", ["boolean"], "True when any flag is raised", 1),
+                ("note", ["string"], "Interpretation note")])
 
 
 # --------------------------------------------------------------------------- #
@@ -128,7 +189,6 @@ def _sub(parent, name, types, short, mn=0, mx="1", nested=None):
     els = [
         {"id": base, "path": "Extension.extension", "sliceName": name, "short": short,
          "min": mn, "max": mx},
-        {"id": f"{base}.url", "path": "Extension.extension.url", "fixedUri": name},
     ]
     if nested:
         els.append({"id": f"{base}.extension", "path": "Extension.extension.extension",
@@ -137,11 +197,15 @@ def _sub(parent, name, types, short, mn=0, mx="1", nested=None):
         for sub, typ in nested:
             sb = f"{base}.extension:{sub}"
             els += [{"id": sb, "path": "Extension.extension.extension", "sliceName": sub,
-                     "min": 1 if sub == "basis" else 0, "max": "1"},
+                     "min": 1 if sub in ("basis", "type") else 0, "max": "1"},
                     {"id": f"{sb}.url", "path": "Extension.extension.extension.url",
                      "fixedUri": sub},
                     {"id": f"{sb}.value[x]", "path": "Extension.extension.extension.value[x]",
                      "type": [{"code": typ}]}]
+    # Extension.extension precedes Extension.url in the R4 base definition.
+    # Complete all nested descendants before the parent URL and value.
+    els.append({"id": f"{base}.url", "path": "Extension.extension.url", "fixedUri": name})
+    if nested:
         els.append({"id": f"{base}.value[x]", "path": "Extension.extension.value[x]",
                     "max": "0"})
     else:

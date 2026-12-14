@@ -121,7 +121,7 @@ def _hie_optout_consent(pid, version, start, status="active"):
         "patient": {"reference": f"Patient/{pid}"},
         "dateTime": f"{start.isoformat()}T12:00:00+00:00",
         "organization": [{"reference": "Organization/org-hie"}],
-        "policyRule": C.cc(C.V3_ACTCODE, "OPTOUT", "opt-out"),
+        "policyRule": C.cc(C.V3_ACTCODE, "OPTOUT"),
         "provision": {
             "type": "deny",
             "period": {"start": start.isoformat()},

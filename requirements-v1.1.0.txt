@@ -1,0 +1,8 @@
+# Exact versions used for the v1.1.0 candidate runs (14 Dec 2026); matches ENVIRONMENT_MANIFEST.json.
+# Python 3.13. requirements.txt keeps the v1.0.0 pins for reproducing the archived release.
+numpy==2.5.3
+matplotlib==3.11.2
+fhir.resources==7.1.0
+pydantic==2.13.5
+pytest==9.1.1
+fhirkit-rs==0.1.0

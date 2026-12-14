@@ -1,0 +1,259 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "measure-integrity",
+  "url": "http://example.org/fhir/pgo/StructureDefinition/measure-integrity",
+  "version": "0.1.0",
+  "name": "MeasureIntegrity",
+  "title": "Measure integrity flags",
+  "status": "draft",
+  "experimental": true,
+  "description": "Integrity failures detected while ascertaining outcomes (unlinkable broker tokens; stale, contradictory, absent or missing consent-state evidence at a holder), the action taken (widened bounds or flag only), small-cell-protected counts, and whether the point estimate was withheld.",
+  "fhirVersion": "4.0.1",
+  "kind": "complex-type",
+  "abstract": false,
+  "context": [
+    {
+      "type": "element",
+      "expression": "MeasureReport.group"
+    }
+  ],
+  "type": "Extension",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Extension",
+        "path": "Extension",
+        "short": "Measure integrity flags",
+        "definition": "Integrity failures detected while ascertaining outcomes (unlinkable broker tokens; stale, contradictory, absent or missing consent-state evidence at a holder), the action taken (widened bounds or flag only), small-cell-protected counts, and whether the point estimate was withheld."
+      },
+      {
+        "id": "Extension.extension",
+        "path": "Extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:flag",
+        "path": "Extension.extension",
+        "sliceName": "flag",
+        "short": "One detected integrity failure category",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "Extension.extension:flag.extension",
+        "path": "Extension.extension.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Extension.extension:flag.extension:type",
+        "path": "Extension.extension.extension",
+        "sliceName": "type",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:flag.extension:type.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "type"
+      },
+      {
+        "id": "Extension.extension:flag.extension:type.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:flag.extension:action",
+        "path": "Extension.extension.extension",
+        "sliceName": "action",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:flag.extension:action.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "action"
+      },
+      {
+        "id": "Extension.extension:flag.extension:action.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "code"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:flag.extension:count",
+        "path": "Extension.extension.extension",
+        "sliceName": "count",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:flag.extension:count.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "count"
+      },
+      {
+        "id": "Extension.extension:flag.extension:count.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:flag.extension:suppressed",
+        "path": "Extension.extension.extension",
+        "sliceName": "suppressed",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:flag.extension:suppressed.url",
+        "path": "Extension.extension.extension.url",
+        "fixedUri": "suppressed"
+      },
+      {
+        "id": "Extension.extension:flag.extension:suppressed.value[x]",
+        "path": "Extension.extension.extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:flag.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "flag"
+      },
+      {
+        "id": "Extension.extension:flag.value[x]",
+        "path": "Extension.extension.value[x]",
+        "max": "0"
+      },
+      {
+        "id": "Extension.extension:wideningUnits",
+        "path": "Extension.extension",
+        "sliceName": "wideningUnits",
+        "short": "Unresolved units added to the upper bound",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:wideningUnits.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "wideningUnits"
+      },
+      {
+        "id": "Extension.extension:wideningUnits.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "integer"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:allowanceNote",
+        "path": "Extension.extension",
+        "sliceName": "allowanceNote",
+        "short": "States that wideningUnits is an allowance, not a count",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:allowanceNote.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "allowanceNote"
+      },
+      {
+        "id": "Extension.extension:allowanceNote.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:pointEstimateWithheld",
+        "path": "Extension.extension",
+        "sliceName": "pointEstimateWithheld",
+        "short": "True when any flag is raised",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:pointEstimateWithheld.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "pointEstimateWithheld"
+      },
+      {
+        "id": "Extension.extension:pointEstimateWithheld.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "boolean"
+          }
+        ]
+      },
+      {
+        "id": "Extension.extension:note",
+        "path": "Extension.extension",
+        "sliceName": "note",
+        "short": "Interpretation note",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Extension.extension:note.url",
+        "path": "Extension.extension.url",
+        "fixedUri": "note"
+      },
+      {
+        "id": "Extension.extension:note.value[x]",
+        "path": "Extension.extension.value[x]",
+        "type": [
+          {
+            "code": "string"
+          }
+        ]
+      },
+      {
+        "id": "Extension.url",
+        "path": "Extension.url",
+        "fixedUri": "http://example.org/fhir/pgo/StructureDefinition/measure-integrity"
+      },
+      {
+        "id": "Extension.value[x]",
+        "path": "Extension.value[x]",
+        "max": "0"
+      }
+    ]
+  }
+}

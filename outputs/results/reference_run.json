@@ -175,5 +175,47 @@
       "n_patient_level_open": 0,
       "include_patient_level_in_K": true
     }
+  },
+  "integrity-demo|query-time|org-p2-stale-key": {
+    "estimates": {
+      "N": 1413,
+      "observed_met": 553,
+      "tier0": 0.3913658881811748,
+      "tier1_bounds": [
+        0.3913658881811748,
+        0.46709129511677283
+      ],
+      "K": 20,
+      "tier2_bounds": [
+        0.40552016985138006,
+        0.5463552724699221
+      ],
+      "c_patient": 0.924274593064402,
+      "integrity_flags": {
+        "unknown_tokens": 92
+      },
+      "integrity_widening_units": 92,
+      "tier2_point_withheld": "integrity flag raised: identification assumptions violated"
+    },
+    "broker": {
+      "K": 20,
+      "K_released": 20,
+      "K_release_bounds": [
+        20,
+        20
+      ],
+      "by_basis": {
+        "J3-part2-no-covering-consent": 0,
+        "J4-hipaa-selfpay-restriction": 20
+      },
+      "n_patient_level": 107,
+      "n_patient_level_observed_met": 0,
+      "n_patient_level_open": 107,
+      "include_patient_level_in_K": false,
+      "integrity": {
+        "unknown_tokens": 92
+      },
+      "integrity_widening_units": 92
+    }
   }
 }

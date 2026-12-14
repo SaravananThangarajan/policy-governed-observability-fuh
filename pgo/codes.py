@@ -28,6 +28,7 @@ LOCAL_RESTRICTION = f"{BASE}/CodeSystem/restriction-basis"   # illustrative
 ASCERTAINMENT = f"{BASE}/CodeSystem/ascertainment-status"
 EXT_OBSERVABILITY = f"{BASE}/StructureDefinition/policy-governed-observability"
 EXT_ADJUSTED = f"{BASE}/StructureDefinition/policy-adjusted-score"
+EXT_INTEGRITY = f"{BASE}/StructureDefinition/measure-integrity"   # v1.1.0
 MEASURE_URL = f"{BASE}/Measure/FUH-AD-30-simplified"
 POLICY_SET_URI = f"{BASE}/PolicySet/J"          # versioned as {POLICY_SET_URI}|{version}
 EPISODE_ID_SYSTEM = f"{BASE}/episode-id"
@@ -61,7 +62,7 @@ MH_VISIT_CPT = {             # outpatient follow-up visit codes
     "90832": "Psychotherapy, 30 minutes",
     "90834": "Psychotherapy, 45 minutes",
     "90837": "Psychotherapy, 60 minutes",
-    "99214": "Office or other outpatient visit, established patient",
+    "99214": None,  # optional display omitted; code unchanged
 }
 NON_MH_DX = {"J06.9": "Acute upper respiratory infection, unspecified",
              "M54.50": "Low back pain, unspecified"}

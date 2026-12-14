@@ -1,0 +1,348 @@
+{
+  "base": "http://127.0.0.1:8080/fhir",
+  "started": "2026-12-14T12:30:52Z",
+  "checks": {
+    "1_server_identity": {
+      "status": 200,
+      "software": {
+        "name": "HAPI FHIR Server",
+        "version": "8.10.0"
+      },
+      "fhirVersion": "4.0.1",
+      "pass": true
+    },
+    "2_persistence": {
+      "expected_distinct": {
+        "Organization": 6,
+        "Patient": 1308,
+        "Encounter": 4162,
+        "Consent": 203,
+        "Provenance": 208,
+        "AuditEvent": 4239,
+        "MeasureReport": 7,
+        "StructureDefinition": 3
+      },
+      "server": {
+        "Organization": 0,
+        "Patient": 0,
+        "Encounter": 0,
+        "Consent": 0,
+        "Provenance": 0,
+        "AuditEvent": 0,
+        "MeasureReport": 0,
+        "StructureDefinition": 0
+      },
+      "pass": false
+    },
+    "3_content_fidelity": {
+      "compared": 10136,
+      "missing": 0,
+      "mismatched": 433,
+      "top_differing_paths": [
+        [
+          "/meta/security[0]/code",
+          225
+        ],
+        [
+          "/meta/security[0]/display",
+          225
+        ],
+        [
+          "/meta/security[0]/system",
+          225
+        ],
+        [
+          "/meta/security[1]/code",
+          225
+        ],
+        [
+          "/meta/security[1]/display",
+          225
+        ],
+        [
+          "/meta/security[1]/system",
+          225
+        ],
+        [
+          "/target[0]/reference",
+          208
+        ]
+      ],
+      "examples": [
+        {
+          "resource": "Encounter/ep00020-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00080-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00082-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00187-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00277-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00299-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00307-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00322-v2",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00506-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        },
+        {
+          "resource": "Encounter/ep00543-v1",
+          "paths": [
+            "/meta/security[0]/code",
+            "/meta/security[0]/display",
+            "/meta/security[0]/system",
+            "/meta/security[1]/code",
+            "/meta/security[1]/display",
+            "/meta/security[1]/system"
+          ]
+        }
+      ],
+      "pass": false
+    },
+    "4_consent_history": {
+      "consents": 105,
+      "multi_version": 5,
+      "problems": [],
+      "n_problems": 0,
+      "pass": true
+    },
+    "5_reference_integrity": {
+      "distinct_refs": 2823,
+      "versioned_refs_on_server": 1306,
+      "resources_with_versioned_refs_locally": 1559,
+      "unresolved": [],
+      "n_unresolved": 0,
+      "pass": true
+    },
+    "6_search": {
+      "episodes_searched": 1413,
+      "mismatched_episodes": 0,
+      "pass": true
+    },
+    "7_measurereport": {
+      "reports": 7,
+      "mismatched": [],
+      "integrity_flagged_reports_persisted": [
+        "fuh-ad-30-tier2-query-time-integrity-demo"
+      ],
+      "note": "Persistence of reports as stored; recalculation is check 8.",
+      "pass": true
+    },
+    "8_recalculation": {
+      "resources_required": 9700,
+      "retrieved_from_server": 9700,
+      "missing": 0,
+      "note": "Recalculation re-runs the pipeline on clinical and consent resources RETRIEVED FROM THE SERVER, for the clean case and for the integrity-failure demonstration. Persistence of the integrity-flagged MeasureReport itself is checked separately (checks 3 and 7).",
+      "scenarios": {
+        "clean (query-time)": {
+          "server_based": {
+            "tier0": 0.3913658881811748,
+            "K": 98,
+            "tier2_bounds": [
+              0.4607218683651805,
+              0.5364472753007785
+            ],
+            "tier2_s1": 0.49846860643185303,
+            "integrity_flags": null,
+            "tier2_point_withheld": null
+          },
+          "reference": {
+            "tier0": 0.3913658881811748,
+            "K": 98,
+            "tier2_bounds": [
+              0.4607218683651805,
+              0.5364472753007785
+            ],
+            "tier2_s1": 0.49846860643185303,
+            "integrity_flags": null,
+            "tier2_point_withheld": null
+          },
+          "match": true
+        },
+        "integrity demo: Part 2 holder on stale linkage key": {
+          "server_based": {
+            "tier0": 0.3913658881811748,
+            "K": 20,
+            "tier2_bounds": [
+              0.40552016985138006,
+              0.5463552724699221
+            ],
+            "tier2_s1": null,
+            "integrity_flags": {
+              "unknown_tokens": 92
+            },
+            "tier2_point_withheld": "integrity flag raised: identification assumptions violated"
+          },
+          "reference": {
+            "tier0": 0.3913658881811748,
+            "K": 20,
+            "tier2_bounds": [
+              0.40552016985138006,
+              0.5463552724699221
+            ],
+            "tier2_s1": null,
+            "integrity_flags": {
+              "unknown_tokens": 92
+            },
+            "tier2_point_withheld": "integrity flag raised: identification assumptions violated"
+          },
+          "match": true
+        }
+      },
+      "pass": true
+    },
+    "9_negative_tests": {
+      "tests": [
+        {
+          "test": "reference to non-existent Patient",
+          "expected": "4xx",
+          "observed_status": 400,
+          "as_expected": true,
+          "detail": "{'resourceType': 'OperationOutcome', 'issue': [{'severity': 'error', 'code': 'processing', 'diagnostics': 'HAPI-1094: Resource Patient/does-not-exist-999 not found, specified in path: Encounter.subject.where(resolve() is Patient)'}]}"
+        },
+        {
+          "test": "invalid required code (Encounter.status)",
+          "expected": "4xx",
+          "observed_status": 400,
+          "as_expected": true,
+          "detail": "{'resourceType': 'OperationOutcome', 'issue': [{'severity': 'error', 'code': 'processing', 'diagnostics': 'HAPI-0450: Failed to parse request body as JSON resource. Error was: HAPI-1821: [element=\"status\"] Invalid attribute value \"not-a-status\": Unknown EncounterStatus code \\'not-a-status\\''}]}"
+        },
+        {
+          "test": "malformed JSON",
+          "expected": "4xx",
+          "observed_status": 400,
+          "as_expected": true,
+          "detail": "{'resourceType': 'OperationOutcome', 'issue': [{'severity': 'error', 'code': 'processing', 'diagnostics': 'HAPI-0450: Failed to parse request body as JSON resource. Error was: HAPI-1861: Failed to parse JSON encoded FHIR content: Unexpected end-of-input within/between Object entries\\n at [line: 1, c"
+        },
+        {
+          "test": "resource type does not match URL",
+          "expected": "4xx",
+          "observed_status": 400,
+          "as_expected": true,
+          "detail": "{'resourceType': 'OperationOutcome', 'issue': [{'severity': 'error', 'code': 'processing', 'diagnostics': 'HAPI-0450: Failed to parse request body as JSON resource. Error was: HAPI-1814: Incorrect resource type found, expected \"Patient\" but found \"Encounter\"'}]}"
+        },
+        {
+          "test": "read of non-existent resource",
+          "expected": "404",
+          "observed_status": 404,
+          "as_expected": true,
+          "detail": "{'resourceType': 'OperationOutcome', 'issue': [{'severity': 'error', 'code': 'processing', 'diagnostics': 'HAPI-2001: Resource Consent/neg-not-there is not known'}]}"
+        }
+      ],
+      "as_expected": 5,
+      "total": 5,
+      "pass": true,
+      "note": "Recorded as observed; server behaviour on invalid writes depends on its configuration"
+    }
+  },
+  "precondition_empty_server": {
+    "Organization": 0,
+    "Patient": 0,
+    "Encounter": 0,
+    "Consent": 0,
+    "Provenance": 0,
+    "AuditEvent": 0,
+    "MeasureReport": 0,
+    "StructureDefinition (project ids)": 0
+  },
+  "load": {
+    "writes_by_type": {
+      "Organization": 6,
+      "Patient": 1308,
+      "Encounter": 4162,
+      "Consent": 208,
+      "Provenance": 208,
+      "AuditEvent": 4239,
+      "MeasureReport": 7,
+      "StructureDefinition": 3
+    },
+    "seconds": 12.1,
+    "failure": null
+  },
+  "http_calls": 14308,
+  "verdict": "SOME CHECKS FAILED: 2_persistence, 3_content_fidelity",
+  "finished": "2026-12-14T12:31:39Z"
+}

@@ -1,0 +1,56 @@
+Dec 14, 2026 9:00:41 PM org.jline.utils.Log log
+WARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)
+FHIR Validation tool Version 7.0.10 (Git# a483447cc40f). Built 2026-12-09T05:29:31.693Z (5 days old)
+  Java:   25.0.5.1 from /Library/Java/JavaVirtualMachines/temurin-25.jdk/Contents/Home on aarch64 (64bit). 6144MB available
+  Paths:  Current = /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3), Package Cache = /REDACTED_HOME/.fhir/packages
+  Params: "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets" -version 4.0.1 -ig "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/ig" -tx https://tx.fhir.org -allow-example-urls true -output "/REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/validation.json" -output-style json
+  Locale: United States/US
+  Jurisdiction: United States of America
+Loading
+  Loading FHIR v4.0.1 from hl7.fhir.r4.core#4.0.1
+  Load hl7.terminology.r4#6.2.0 - 4288 resources (00:03.033)
+  Load hl7.fhir.uv.extensions.r4#5.2.0 - 759 resources (00:00.665)
+  Loaded FHIR - 8265 resources (00:00.000)
+  Terminology Cache at /REDACTED_TEMP/default-tx-cache/r4
+  Terminology server https://tx.fhir.org - Version Connected to Terminology Server at https://tx.fhir.org (00:02.371)
+  Load hl7.terminology#7.5.0 - 4190 resources (00:01.533)
+  Load hl7.terminology.r5#7.5.0 - 4190 resources (00:00.372)
+  Load hl7.fhir.uv.extensions#5.4.1 - 885 resources (00:00.438)
+  Load /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/ig - 7 resources (00:00.020)
+  Package Summary: [hl7.fhir.r4.core#4.0.1, hl7.fhir.xver-extensions#0.1.0, hl7.terminology.r4#6.2.0, hl7.fhir.uv.extensions.r4#5.2.0, hl7.terminology#7.5.0, hl7.terminology.r5#7.5.0, hl7.fhir.uv.extensions#5.4.1]
+  Get set... 
+  ...go! (00:00.943)
+Cached new session. Cache size = 1
+Sources to validate: /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets
+Validating
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/StructureDefinition-measure-integrity.json
+ 00:00.315
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/StructureDefinition-policy-governed-observability.json
+ 00:00.080
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/Measure-FUH-AD-30-simplified-tier0.json
+ 00:02.024
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier2-query-time-integrity-demo.json
+ 00:00.116
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/StructureDefinition-policy-adjusted-score.json
+ 00:00.027
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier0-encounter-time.json
+ 00:00.011
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier2-encounter-time-rec.json
+ 00:00.044
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier2-encounter-time-plK.json
+ 00:00.026
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier2-query-time-rec.json
+ 00:00.048
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/CodeSystem-ascertainment-status.json
+ 00:00.010
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/CodeSystem-restriction-basis.json
+ 00:00.006
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier2-query-time-plK.json
+ 00:00.027
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/Measure-FUH-AD-30-simplified-tier2.json
+ 00:00.010
+  Validate /REDACTED_HOME/Downloads/pgo_v1.1.0-candidate (3)/v110_outputs/hl7_stage2_pilot_20261214T153041108039Z/targets/MeasureReport-fuh-ad-30-tier0-query-time.json
+ 00:00.008
+Done. Times: Loading: 00:09.410, validation: 00:02.761 (#14). Memory = 768Mb
+
+Done. Times: Loading: 00:09.410, validation: 00:02.761 (#14). Max Memory = 6Gb

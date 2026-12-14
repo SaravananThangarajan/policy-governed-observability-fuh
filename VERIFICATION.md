@@ -1,66 +1,59 @@
-# Independent verification record
+# v1.1.0 verification record — 14 December 2026
 
-Date: 4 December 2026. Run from a clean extraction of
-`JAMIA_Open_Verified_Code_and_Manuscript_Final_2026-12-04.zip`.
+This record consolidates the investigator's execution logs and a package-level audit; it is not an independent fresh execution of every experiment. Original historical verification is retained in `history/pre-freeze/VERIFICATION.md`.
 
-## Environment
+## Package-level checks performed
 
-Python 3.13.18, fhir.resources 7.0.0, numpy 2.5.3, matplotlib 3.11.2, pytest 9.1.1.
-These differ from the pins in `requirements.txt` (fhir.resources 7.1.0, numpy 2.3.5,
-matplotlib 3.10.8, pytest 9.2.0). All numerical outputs below were still byte-identical,
-so the results do not depend on those version differences.
+Both input ZIP CRC checks passed. Parsed reference-run JSON equality confirmed. Both final raw HL7 OperationOutcome bundles parsed; all 10,148 unique file paths matched console validation paths exactly; severity totals matched summary. Final HAPI JSON reports all nine checks passed; all 225 raw difference records concern Meta.security ordering paths. No code/test or final scientific artifact was changed during packaging. Figures are the supplied historical figures; their regeneration/pixel equivalence was not retested here.
 
-## Tests
+## Investigator execution evidence
 
-`python -m pytest -v tests` collected and passed **37 of 37** tests, including the two
-threshold regression tests (`test_expected_flip_zone_thresholds`,
-`test_no_optout_no_withholding_has_zero_category_flip`).
+88 tests in 28.66 s. 10,253 local structural checks with zero errors/unresolved references. HL7 runs (10,145 instances + 3 StructureDefinitions): both exit 0, parse OK, terminology connection evidenced. HAPI revision wp2-audit-3-stage2: 10,145 writes, 10,140 distinct resources, 208 historical Provenance targets, 105 HIE Consent histories (five with two versions), 1,413 episode searches, seven reports, 9,700/9,700 recalculation inputs, five negative tests. HAPI HTTP calls: 14362. Clean and integrity-failure recalculation both passed. The H2 database is in-memory; persistence refers to retrieval within the run. The comparison excludes documented server-owned metadata/narrative and normalizes security-label ordering; it is not byte-identical raw JSON.
 
-## Regenerated outputs compared byte for byte with the shipped files
+## Subsequent release audit (reported by investigator, 14 December 2026)
 
-| Output | Result |
-|---|---|
-| `results/reference_run.json`, `reference_run.md` | identical |
-| `results/validation.json` | identical |
-| `results/monte_carlo.json` | identical |
-| `results/flip_zone.json` | identical |
-| `results/flip_zone.csv` | identical (after the script fix below) |
-| `walkthrough.md` | identical |
-| All 23 FHIR files under `outputs/fhir/` (10,142 resources) | identical |
-| PNG/PDF figures | same data; pixel rendering differs slightly under matplotlib 3.11.2 |
+A Linux execution (Python 3.13.18) reportedly reproduced the reference and robustness results and passed 88/88 tests after generating the missing outputs/fhir tree. The release auditor found four wrapper tests failed before generation; the instructions below now generate the tree first. This is an investigator-reported second-environment check, not an independent investigator replication or a new test execution during this packaging update. The retrospective Mac environment capture is included in PGO_Final_Environment.txt and requirements-final-mac-freeze.txt.
 
-## Fix made in this pass
+## Warning register (final official HL7 run)
 
-`scripts/flip_zone.py` previously wrote only `flip_zone.json` and `fig_flip_zone.*`. The
-shipped `flip_zone.csv` and `supplement_figure_S1_parameter_selected.*` were not produced
-by any script in the package. The script now writes the CSV (same grid as the JSON, same
-line endings) and publishes Supplementary Figure S1 by copying `fig_band_misclassification.*`,
-which `scripts/monte_carlo.py` generates. Run `monte_carlo.py` before `flip_zone.py`.
+| Warning | Count |
+|---|---:|
+| dom-6 missing narrative | 10,145 |
+| Part 2 SecurityLabels binding | 499 |
+| Consent policy binding | 208 |
+| Local restriction-basis CodeSystem resolution | 54 |
+| Local security-label binding | 54 |
+| Unsupported text/x-python expression | 6 |
+| Deprecated other coding | 1 |
+| Total | 10,967 |
 
-## Manuscript and response-letter numbers checked against regenerated outputs
+Information: 553 retired ActUSPrivacyLaw ValueSet references, 3 Parameters source-name notices, 5 extension slice cardinality notices. The restriction-basis definition is loaded but 54 use-site resolution warnings remain; do not claim complete terminology resolution. No warnings are suppressed by this packaging. Example URLs are explicitly permitted by the synthetic validator mode. The earlier baseline, Stage 1 and both pilots are archived under history/hl7; their outcomes are not the final release outcome.
 
-Reference run: 553/1,413; K = 98; q = 107; bounds 46.07%–53.64%; connected truth 49.75%;
-all-source truth 55.41%; encounter-time 559 / 100 / 87.
+## Reproduction commands (from repository root)
 
-Monte Carlo: paired error −4.00 (−5.02 to −2.97) and −10.67 (−12.38 to −9.13); broker
-+0.45 (−0.30 to +1.22); sampling range −2.56 to +2.68; coverage 1% / 100% / 0.1%.
+```bash
+python3 -m venv .venv-reproduce
+source .venv-reproduce/bin/activate
+python -m pip install -r requirements-v1.1.0.txt
+python scripts/run_reference.py --out reproduction/reference
+mkdir -p outputs/fhir
+cp -R reproduction/reference/fhir/. outputs/fhir/  # wrapper tests read this path
+python -m pytest tests/ -q
+python -c 'import json; assert json.load(open("outputs/results/reference_run.json")) == json.load(open("reproduction/reference/results/reference_run.json")); print("PASS: reference results equal")'
+python scripts/monte_carlo.py --out reproduction/simulation --reps 4000
+python scripts/flip_zone.py --out reproduction/simulation
+python scripts/robustness.py --out reproduction/robustness --reps 4000
+python scripts/make_architecture_figure.py
+python scripts/make_robustness_figure.py --results reproduction/robustness/results/robustness.json --out reproduction/figures
+```
 
-Threshold sweep (seed 20261204): 42% 72.90 / 3.08; 47% 0.20 / 0.00; 62% 91.22 / 3.05;
-68% 0.90 / 0.00; at the cut points 40% → 12.97 and 60% → 14.57 (broker); below-cut band
-36% 0.07 / 0.33, 37% 1.05 / 1.73, 56% 0.20 / 0.25, 57% 1.27 / 2.17, 58% 6.62 / 6.80.
-Crossing windows 40.0%–43.13% and 60.0%–64.70% (ratio 0.927419).
+Use the HL7 validator 7.0.10 JAR, SHA256 `ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37` (not bundled). Obtain the pinned version from the HL7 FHIR core release repository and verify checksum before running:
 
-All values in both Word documents match. A separate sweep on a different seed (99)
-reproduced every reported value within Monte Carlo error.
+```bash
+python scripts/run_hl7_validator.py --jar validator_cli.jar --sha256 ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37 --fhir reproduction/reference/fhir --tx https://tx.fhir.org --synthetic-example-urls --out reproduction/hl7
+PGO_RUN_OUT=reproduction/reference HAPI_PRESERVE_PROVENANCE=1 HAPI_IMAGE=hapiproject/hapi@sha256:55213612779ab3eeec919226b7bad378f0061ade823393a61d7dd46dd5087a3d bash scripts/run_hapi_roundtrip.sh
+```
 
-## Word documents
+HAPI script creates its own .venv-roundtrip; start Docker first. Use a new reproduction directory for subsequent runs. Validator terminologies may change over time even with the pinned JAR. Do not claim identical warning totals under an altered terminology service/cache. Check `sha256sum -c SHA256SUMS.txt` (Linux) or `shasum -a 256 -c SHA256SUMS.txt` (macOS) before making changes.
 
-The manuscript embeds the equation, `fig_bias_vs_noise.png` (Figure 1) and
-`fig_flip_zone.png` (Figure 2), each byte-identical to the package files. No
-author-confirmation placeholders remain in either document.
-
-## Not verified here
-
-Official HL7 Java R4 profile and terminology validation; a live FHIR server round trip;
-legal authority for holder-side counting and aggregate release. The manuscript states
-all three as open.
+Manuscript figure assets: the corrected architecture schematic and RGB threshold image are included alongside the r6 robustness figure. The drawing script reproduces the schematic; the threshold image is an RGB conversion of the previously archived figure.

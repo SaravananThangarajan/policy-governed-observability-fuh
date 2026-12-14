@@ -1,0 +1,94 @@
+{
+  "exit_code": 0,
+  "coverage_complete": true,
+  "expected": 14,
+  "results": 14,
+  "missing": [],
+  "unexpected": [],
+  "duplicates": [],
+  "malformed": 0,
+  "terminology_connection_evidenced": true,
+  "severity": {
+    "warning": 32,
+    "information": 5,
+    "error": 48
+  },
+  "messages": [
+    {
+      "severity": "error",
+      "message": "The code for this group population has no match in the measure definition",
+      "count": 21
+    },
+    {
+      "severity": "warning",
+      "message": "Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation)",
+      "count": 14
+    },
+    {
+      "severity": "error",
+      "message": "The MeasureReport does not include a population for the population with linkId 'null' and code 'initial-population'",
+      "count": 7
+    },
+    {
+      "severity": "error",
+      "message": "The MeasureReport does not include a population for the population with linkId 'null' and code 'denominator'",
+      "count": 7
+    },
+    {
+      "severity": "error",
+      "message": "The MeasureReport does not include a population for the population with linkId 'null' and code 'numerator'",
+      "count": 7
+    },
+    {
+      "severity": "warning",
+      "message": "A definition for CodeSystem 'http://hl7.org/fhir/CodeSystem/measure-population' could not be found, so the code cannot be validated",
+      "count": 6
+    },
+    {
+      "severity": "error",
+      "message": "No definition could be found for URL value 'http://hl7.org/fhir/CodeSystem/measure-population'",
+      "count": 6
+    },
+    {
+      "severity": "warning",
+      "message": "The expression language text/x-python is not supported, so can't be validated",
+      "count": 6
+    },
+    {
+      "severity": "information",
+      "message": "The slice definition for Extension.extension has a minimum of 0 but the slices add up to a minimum of 2",
+      "count": 2
+    },
+    {
+      "severity": "warning",
+      "message": "None of the codings provided are in the value set 'MeasurePopulationType' (http://hl7.org/fhir/ValueSet/measure-population|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://hl7.org/fhir/CodeSystem/measure-population#initial-population)",
+      "count": 2
+    },
+    {
+      "severity": "warning",
+      "message": "None of the codings provided are in the value set 'MeasurePopulationType' (http://hl7.org/fhir/ValueSet/measure-population|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://hl7.org/fhir/CodeSystem/measure-population#denominator)",
+      "count": 2
+    },
+    {
+      "severity": "warning",
+      "message": "None of the codings provided are in the value set 'MeasurePopulationType' (http://hl7.org/fhir/ValueSet/measure-population|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://hl7.org/fhir/CodeSystem/measure-population#numerator)",
+      "count": 2
+    },
+    {
+      "severity": "information",
+      "message": "The slice definition for Extension.extension:flag.extension has a minimum of 0 but the slices add up to a minimum of 1",
+      "count": 1
+    },
+    {
+      "severity": "information",
+      "message": "The slice definition for Extension.extension:withheldByBasis.extension has a minimum of 0 but the slices add up to a minimum of 1",
+      "count": 1
+    },
+    {
+      "severity": "information",
+      "message": "The slice definition for Extension.extension has a minimum of 0 but the slices add up to a minimum of 5",
+      "count": 1
+    }
+  ],
+  "status": "pilot_requires_review"
+}
